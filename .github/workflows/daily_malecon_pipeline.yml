@@ -39,7 +39,7 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          pip install -q google-genai gradio-client huggingface-hub imageio-ffmpeg pedalboard soundfile librosa edge-tts Pillow numpy scipy requests python-dotenv google-api-python-client google-auth-oauthlib
+          pip install -q google-genai gradio-client huggingface-hub imageio-ffmpeg pedalboard soundfile librosa edge-tts faster-whisper Pillow numpy scipy requests python-dotenv google-api-python-client google-auth-oauthlib
 
       - name: Restore YouTube OAuth & HF ZeroGPU tokens (@MaleconOficial)
         env:

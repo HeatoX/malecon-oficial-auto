@@ -94,10 +94,12 @@ def _produce_audio_master(song: Dict[str, Any], out_wav: Path) -> Path:
     from modulo_3_musica_y_ritmo_n8n.rhythm_and_sound_engine import RhythmAndSoundEngine
 
     eng = RhythmAndSoundEngine(song_number=random.randint(100, 999), is_malecon=True)
+    raw_lyrics = song.get("lyrics", "")
     lyrics_data = {
         "title": song["title"],
         "theme": song.get("theme", ""),
-        "lyrics": song.get("lyrics", ""),
+        "lyrics": raw_lyrics,
+        "lyrics_english": raw_lyrics,  # RhythmAndSoundEngine lee lyrics_english (aunque sea en español) para la canción completa de 2:45-3:30 min
         "band_name": "Malecón",
         "bpm": song.get("bpm", 112),
         "key": song.get("key", "D Major"),
@@ -108,6 +110,25 @@ def _produce_audio_master(song: Dict[str, Any], out_wav: Path) -> Path:
     res_p = Path(res[0] if isinstance(res, tuple) else (res or out_wav))
     if not res_p.is_file() or res_p.stat().st_size < 100_000:
         raise RuntimeError(f"Audio maestro de Malecón no se generó correctamente: {res_p}")
+    # Guardar 5_LETRA_COMPLETA.txt exactamente con la letra cantada para MusicVideoDirector
+    try:
+        sung_lyrics = eng._format_lyrics_for_yue(raw_lyrics)
+    except Exception:
+        sung_lyrics = raw_lyrics
+    (out_wav.parent / "5_LETRA_COMPLETA.txt").write_text(
+        f"MALECÓN — {song['title'].upper()}\n\n{sung_lyrics}", encoding="utf-8"
+    )
+    (out_wav.parent / "metadata_release.json").write_text(
+        json.dumps({
+            "band_name": "Malecón",
+            "title": song["title"],
+            "theme": song.get("theme", ""),
+            "bpm": song.get("bpm", 112),
+            "key": song.get("key", "D Major"),
+            "lyrics": sung_lyrics,
+        }, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
     logger.info("🎵 Audio maestro Malecón listo: %s (%.1f MB)", res_p.name, res_p.stat().st_size / (1024 * 1024))
     return res_p
 
@@ -215,7 +236,8 @@ def main() -> None:
     except Exception:
         pass
 
-    from engine.malecon_video_pro import produce_malecon_long_video, produce_malecon_promo_short
+    from engine.music_video_director import MusicVideoDirector
+    from engine.malecon_video_pro import produce_malecon_long_video, produce_malecon_promo_short, generate_malecon_thumbnail
 
     song = _pick_fresh_song(state, forced_title=args.title)
     title = song["title"]
@@ -232,10 +254,23 @@ def main() -> None:
         "Latin Acoustic Pop", "Camilo", "Pedro Capo", "Rawayana", "Buena Vibra", title,
     ]
 
+    # Usar TU MusicVideoDirector original (192 KB) — exacta misma calidad de videoclip del programa de PC
+    mvd = MusicVideoDirector()
     if args.mode == "cancion":
-        res = produce_malecon_long_video(release_dir, audio_wav, title, theme, lyrics)
-        video_file = res["video_16_9"]
-        thumb_file = res["thumbnail"]
+        vid_res = mvd.produce_from_folder(str(release_dir), mode="16:9") or {}
+        video_file = Path(vid_res.get("video_16_9") or (release_dir / "video_youtube_16_9.mp4"))
+        if not video_file.is_file() or video_file.stat().st_size < 500_000:
+            logger.warning("MusicVideoDirector 16:9 sin archivo final; usando fallback VideoPro.")
+            fb = produce_malecon_long_video(release_dir, audio_wav, title, theme, lyrics)
+            video_file = fb["video_16_9"]
+        thumb_file = release_dir / "3_MINIATURA_YOUTUBE_ALTO_CTR.jpg"
+        if not thumb_file.is_file():
+            # Extraer frame limpio del videoclip oficial para generar miniatura 16:9 de Alto CTR
+            import subprocess
+            frame_bg = release_dir / "_thumb_bg.jpg"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "12", "-i", str(video_file), "-vframes", "1", "-q:v", "2", str(frame_bg)], timeout=20)
+            if frame_bg.is_file():
+                thumb_file = generate_malecon_thumbnail(frame_bg, title, thumb_file)
         yt_title = f"Malecón — {title} (Video Oficial) 🌊🎸"
         yt_desc = (
             f"🌊🎸 Escucha '{title}', el nuevo lanzamiento oficial de MALECÓN.\n"
@@ -244,7 +279,7 @@ def main() -> None:
             f"📝 LETRA:\n{lyrics[:2200]}\n\n"
             f"#Malecon #MaleconOficial #PopLatino #MusicaPlayera #AcousticPop #NuevaMusica"
         )
-        yt_url = _upload_to_youtube(video_file, yt_title, yt_desc, tags, thumb_file, privacy=args.privacy, is_short=False) if args.upload_youtube else ""
+        yt_url = _upload_to_youtube(video_file, yt_title, yt_desc, tags, thumb_file if thumb_file.is_file() else None, privacy=args.privacy, is_short=False) if args.upload_youtube else ""
         if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
             raise RuntimeError("Fallo publicando Videoclip Oficial de Malecón en YouTube.")
         _notify_telegram(video_file, yt_title, yt_url, mode="cancion")
@@ -252,16 +287,22 @@ def main() -> None:
     else:
         promo_counts = state.setdefault("promo_counts", {})
         variant = int(promo_counts.get(title, 0))
-        res = produce_malecon_promo_short(release_dir, audio_wav, title, theme, lyrics, variant_idx=variant)
-        video_file = res["video_9_16"]
-        thumb_file = res["thumbnail"]
+        vid_res = mvd.produce_from_folder(str(release_dir), mode="9:16") or {}
+        video_file = Path(vid_res.get("video_9_16") or (release_dir / "video_shorts_9_16.mp4"))
+        thumb_file = release_dir / "4_MINIATURA_SHORTS_9_16.jpg"
+        hook_txt = f"Sube el volumen y siente la brisa del Caribe con Malecón 🌊🎸"
+        if not video_file.is_file() or video_file.stat().st_size < 200_000:
+            res = produce_malecon_promo_short(release_dir, audio_wav, title, theme, lyrics, variant_idx=variant)
+            video_file = res["video_9_16"]
+            thumb_file = res["thumbnail"]
+            hook_txt = res["hook"]
         yt_title = f"Malecón — {title} 🌊🎸 #Shorts"
         yt_desc = (
-            f"{res['hook']}\n\n"
+            f"{hook_txt}\n\n"
             f"🎵 Escucha la canción completa '{title}' en @MaleconOficial.\n"
             f"#Shorts #Malecon #MaleconOficial #MusicaLatina #PopAcustico #BuenaVibra"
         )
-        yt_url = _upload_to_youtube(video_file, yt_title, yt_desc, tags + ["Shorts"], thumb_file, privacy=args.privacy, is_short=True) if args.upload_youtube else ""
+        yt_url = _upload_to_youtube(video_file, yt_title, yt_desc, tags + ["Shorts"], thumb_file if thumb_file.is_file() else None, privacy=args.privacy, is_short=True) if args.upload_youtube else ""
         if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
             raise RuntimeError("Fallo publicando Short Promocional de Malecón en YouTube.")
         _notify_telegram(video_file, yt_title, yt_url, mode="short")
