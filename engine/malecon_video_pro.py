@@ -364,9 +364,43 @@ def _clean_singable_lines(lyrics: str) -> List[str]:
     return lines
 
 
-def _write_karaoke_ass(lines: List[str], total_dur: float, out_ass: Path, is_vertical: bool = False, start_offset: float = 0.0) -> Optional[Path]:
-    if not lines:
-        return None
+def _transcribe_aligned_segments(audio_path: Path, existing_json: Optional[Path] = None) -> List[Dict[str, Any]]:
+    """Obtiene frases con timestamps reales palabra-por-palabra desde aligned_words.json o faster-whisper."""
+    # 1. Reutilizar aligned_words.json si MusicVideoDirector ya lo generó
+    if existing_json and existing_json.is_file():
+        try:
+            raw = json.loads(existing_json.read_text(encoding="utf-8"))
+            words = raw if isinstance(raw, list) else (raw.get("words") or raw.get("segments") or [])
+            if words and isinstance(words[0], dict) and ("start" in words[0] or "t0" in words[0]):
+                return words
+        except Exception:
+            pass
+    # 2. Transcribir directamente con faster-whisper (timestamps exactos de la voz cantada)
+    try:
+        from faster_whisper import WhisperModel
+        model = WhisperModel("base", device="cpu", compute_type="int8")
+        segments, _ = model.transcribe(str(audio_path), language="es", word_timestamps=True, vad_filter=True)
+        out: List[Dict[str, Any]] = []
+        for seg in segments:
+            txt = (seg.text or "").strip()
+            if len(txt) >= 2:
+                out.append({"start": float(seg.start), "end": float(seg.end), "text": txt})
+        if out:
+            return out
+    except Exception as exc:
+        logger.debug("Whisper karaoke fallback: %s", exc)
+    return []
+
+
+def _write_karaoke_ass(
+    lines: List[str],
+    total_dur: float,
+    out_ass: Path,
+    is_vertical: bool = False,
+    start_offset: float = 0.0,
+    audio_path: Optional[Path] = None,
+    aligned_json: Optional[Path] = None,
+) -> Optional[Path]:
     w, h = (1080, 1920) if is_vertical else (1920, 1080)
     font_sz = 64 if is_vertical else 56
     margin_v = 420 if is_vertical else 90
@@ -387,14 +421,56 @@ def _write_karaoke_ass(lines: List[str], total_dur: float, out_ass: Path, is_ver
         f"Style: Lyrics,DejaVu Sans,{font_sz},&H00FFFFFF,&H0038D9FF,&H00181818,&H80000000,1,0,0,0,100,100,0,0,1,4,2,{align},60,60,{margin_v},1\n\n"
         "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
-    usable = max(3.0, total_dur - 1.2)
-    step = usable / max(1, len(lines))
-    events = []
-    for i, ln in enumerate(lines):
-        t0 = start_offset + 0.5 + i * step
-        t1 = min(start_offset + total_dur - 0.2, t0 + max(1.6, step * 0.94))
-        safe = ln.replace("{", "").replace("}", "").replace("\\", "")
-        events.append(f"Dialogue: 0,{_ts(t0)},{_ts(t1)},Lyrics,,0,0,0,,{safe}")
+
+    events: List[str] = []
+    # 1. Prioridad absoluta: timestamps REALES de la voz cantada (Whisper / aligned_words.json)
+    if audio_path and audio_path.is_file():
+        segs = _transcribe_aligned_segments(audio_path, existing_json=aligned_json)
+        if segs:
+            # Si son palabras sueltas, agrupar en frases cortas de 5-7 palabras
+            if all(len(str(s.get("word") or s.get("text") or "").split()) <= 2 for s in segs[:8]):
+                buf: List[str] = []
+                t_ini = 0.0
+                t_fin = 0.0
+                for s in segs:
+                    tok = str(s.get("word") or s.get("text") or "").strip()
+                    st = float(s.get("start") if "start" in s else s.get("t0", 0.0))
+                    en = float(s.get("end") if "end" in s else s.get("t1", st + 0.35))
+                    if not tok:
+                        continue
+                    if not buf:
+                        t_ini = st
+                    if buf and (len(buf) >= 6 or (st - t_fin) > 0.75):
+                        safe = " ".join(buf).replace("{", "").replace("}", "").replace("\\", "")
+                        events.append(f"Dialogue: 0,{_ts(t_ini)},{_ts(max(t_ini + 0.5, t_fin))},Lyrics,,0,0,0,,{safe}")
+                        buf = [tok]
+                        t_ini = st
+                    else:
+                        buf.append(tok)
+                    t_fin = en
+                if buf:
+                    safe = " ".join(buf).replace("{", "").replace("}", "").replace("\\", "")
+                    events.append(f"Dialogue: 0,{_ts(t_ini)},{_ts(max(t_ini + 0.5, t_fin))},Lyrics,,0,0,0,,{safe}")
+            else:
+                for s in segs:
+                    st = float(s.get("start", 0.0))
+                    en = float(s.get("end", st + 2.0))
+                    safe = str(s.get("text") or "").strip().replace("{", "").replace("}", "").replace("\\", "")
+                    if safe:
+                        events.append(f"Dialogue: 0,{_ts(st)},{_ts(en)},Lyrics,,0,0,0,,{safe}")
+
+    # 2. Fallback si Whisper no devolvió texto
+    if not events:
+        if not lines:
+            return None
+        usable = max(3.0, total_dur - 1.2)
+        step = usable / max(1, len(lines))
+        for i, ln in enumerate(lines):
+            t0 = start_offset + 0.5 + i * step
+            t1 = min(start_offset + total_dur - 0.2, t0 + max(1.6, step * 0.94))
+            safe = ln.replace("{", "").replace("}", "").replace("\\", "")
+            events.append(f"Dialogue: 0,{_ts(t0)},{_ts(t1)},Lyrics,,0,0,0,,{safe}")
+
     out_ass.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
     return out_ass
 
@@ -557,7 +633,10 @@ def produce_malecon_long_video(
     title_ov.save(title_png, format="PNG")
 
     lines = _clean_singable_lines(lyrics)
-    ass_path = _write_karaoke_ass(lines, total_dur, release_dir / "subtitles_lyrics_16_9.ass", is_vertical=False)
+    ass_path = _write_karaoke_ass(
+        lines, total_dur, release_dir / "subtitles_lyrics_16_9.ass",
+        is_vertical=False, audio_path=audio_path, aligned_json=release_dir / "aligned_words.json",
+    )
 
     final_mp4 = release_dir / "video_youtube_16_9.mp4"
     esc_ass = str(ass_path).replace("\\", "/").replace(":", "\\:") if (ass_path and ass_path.is_file()) else ""
@@ -686,7 +765,7 @@ def produce_malecon_promo_short(
         slice_lines = all_lines[idx0:idx0 + 6] or all_lines[:6]
     else:
         slice_lines = [title]
-    ass_path = _write_karaoke_ass(slice_lines, clip_dur, sh_dir / "promo_lyrics.ass", is_vertical=True)
+    ass_path = _write_karaoke_ass(slice_lines, clip_dur, sh_dir / "promo_lyrics.ass", is_vertical=True, audio_path=audio_slice)
 
     out_short = release_dir / f"video_short_promo_v{variant_idx}.mp4"
     esc_ass = str(ass_path).replace("\\", "/").replace(":", "\\:") if ass_path else ""
