@@ -1,0 +1,64 @@
+{
+  "used_songs": [
+    "Café Con Baile"
+  ],
+  "promo_counts": {},
+  "history": [
+    {
+      "date": "2026-12-20T04:41:28",
+      "mode": "cancion",
+      "title": "Café Con Baile",
+      "youtube": "https://youtu.be/ACi1mZ7gzLk"
+    }
+  ],
+  "analytics_insights": {
+    "updated_at": "2026-12-20T04:35:43",
+    "videos_analyzed": 21,
+    "vibe_weights": {
+      "playero_mar": 1.72,
+      "fiesta_barrio": 0.6
+    },
+    "top_videos": [
+      {
+        "id": "ogekX5Mn2pc",
+        "title": "Malecón - Mango con Sal (Videoclip Oficial)",
+        "vibe": "playero_mar",
+        "views": 1357,
+        "likes": 9,
+        "score": 1465
+      },
+      {
+        "id": "iKRIlLTDOPc",
+        "title": "Malecón - Empanada de Queso",
+        "vibe": "playero_mar",
+        "views": 347,
+        "likes": 7,
+        "score": 431
+      },
+      {
+        "id": "yaKqu7dEKvw",
+        "title": "Malecón - Se Llama Lunes (Videoclip Oficial)",
+        "vibe": "playero_mar",
+        "views": 224,
+        "likes": 4,
+        "score": 272
+      },
+      {
+        "id": "KhzFOD9Givo",
+        "title": "Malecón - Velas en la Vereda (Videoclip Oficial)",
+        "vibe": "playero_mar",
+        "views": 202,
+        "likes": 2,
+        "score": 226
+      },
+      {
+        "id": "WHpCdrEHXMo",
+        "title": "Malecón - Vitamina Sol",
+        "vibe": "playero_mar",
+        "views": 181,
+        "likes": 3,
+        "score": 217
+      }
+    ]
+  }
+}
