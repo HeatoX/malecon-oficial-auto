@@ -1,6 +1,7 @@
 {
   "used_songs": [
-    "Café Con Baile"
+    "Café Con Baile",
+    "La Vecina del Tercero"
   ],
   "promo_counts": {},
   "history": [
@@ -9,6 +10,12 @@
       "mode": "cancion",
       "title": "Café Con Baile",
       "youtube": "https://youtu.be/ACi1mZ7gzLk"
+    },
+    {
+      "date": "2026-12-20T05:03:30",
+      "mode": "cancion",
+      "title": "La Vecina del Tercero",
+      "youtube": "https://youtu.be/7EgHtGkSB2I"
     }
   ],
   "analytics_insights": {
