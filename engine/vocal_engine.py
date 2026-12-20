@@ -19,8 +19,14 @@ import asyncio
 import subprocess
 import numpy as np
 from scipy import signal
-import pyworld as pw
-import edge_tts
+try:
+    import pyworld as pw
+except ImportError:
+    pw = None
+try:
+    import edge_tts
+except ImportError:
+    edge_tts = None
 import imageio_ffmpeg
 
 if sys.platform.startswith("win"):
