@@ -55,6 +55,24 @@ def _slugify(title: str) -> str:
     return re.sub(r"[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+", "_", title.strip()).strip("_")[:48] or "Malecon_Track"
 
 
+def _is_song_already_published(title: str, existing: List[str]) -> bool:
+    import unicodedata as _ud
+    def _norm(s: str) -> str:
+        s = _ud.normalize("NFKD", (s or "").lower()).encode("ascii", "ignore").decode("ascii")
+        s = re.sub(r"\b(malecon|video\s+oficial|videoclip\s+oficial|shorts?|goodvibes|music|musicalatina|musicanueva)\b", "", s)
+        return re.sub(r"[^a-z0-9]+", " ", s).strip()
+    t_n = _norm(title)
+    if not t_n:
+        return False
+    for ex in existing:
+        e_n = _norm(ex)
+        if not e_n:
+            continue
+        if t_n == e_n or (len(t_n) >= 6 and (t_n in e_n or e_n in t_n)):
+            return True
+    return False
+
+
 def _pick_fresh_song(state: Dict[str, Any], forced_title: str = "") -> Dict[str, Any]:
     from brain.malecon_catalog import MALECON_SONGS, MALECON_PROFILE
     from brain.malecon_growth_analyst import classify_malecon_vibe
@@ -64,15 +82,16 @@ def _pick_fresh_song(state: Dict[str, Any], forced_title: str = "") -> Dict[str,
             if s["title"].lower().strip() == forced_title.lower().strip():
                 return {**MALECON_PROFILE, **s}
 
-    used = {t.lower().strip() for t in state.get("used_songs", [])}
-    unused = [s for s in MALECON_SONGS if s["title"].lower().strip() not in used]
+    existing = list(state.get("used_songs", [])) + list(state.get("published_youtube_titles", []))
+    unused = [s for s in MALECON_SONGS if not _is_song_already_published(s["title"], existing)]
+    logger.info("🎸 [Catálogo Malecón] Total: %d | Canciones 100%% inéditas: %d", len(MALECON_SONGS), len(unused))
     if unused:
         weights = ((state.get("analytics_insights") or {}).get("vibe_weights") or {})
         if weights:
             w_list = [float(weights.get(classify_malecon_vibe(f"{s['title']} {s.get('theme','')}"), 1.0)) for s in unused]
             chosen = random.choices(unused, weights=w_list, k=1)[0]
             return {**MALECON_PROFILE, **chosen}
-        return {**MALECON_PROFILE, **unused[0]}
+        return {**MALECON_PROFILE, **random.choice(unused)}
 
     # Si se completaron las 39 canciones del catálogo, componer 1 canción 100% nueva con Gemini
     try:
