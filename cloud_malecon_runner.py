@@ -272,6 +272,20 @@ def main() -> None:
         "Malecón", "MaleconOficial", "Musica Latina", "Pop Acustico", "Musica Playera",
         "Latin Acoustic Pop", "Camilo", "Pedro Capo", "Rawayana", "Buena Vibra", title,
     ]
+    ai_hashtags_str = ""
+    try:
+        _gb_p = ROOT / "brain" / "growth_brain.json"
+        if _gb_p.is_file():
+            _rec = (json.loads(_gb_p.read_text(encoding="utf-8")).get("ai_recommendations") or {}).get("recommended_hashtags") or []
+            clean_ht = [h if str(h).startswith("#") else f"#{h}" for h in _rec[:5] if str(h).strip()]
+            if clean_ht:
+                ai_hashtags_str = " " + " ".join(clean_ht)
+                for h in clean_ht:
+                    t_clean = h.lstrip("#")
+                    if t_clean and t_clean not in tags:
+                        tags.append(t_clean)
+    except Exception:
+        pass
 
     # Usar TU MusicVideoDirector original (192 KB) — exacta misma calidad de videoclip del programa de PC
     mvd = MusicVideoDirector()
@@ -296,7 +310,7 @@ def main() -> None:
             f"{theme}\n\n"
             f"🔔 Suscríbete a @MaleconOficial para nueva música cada semana.\n\n"
             f"📝 LETRA:\n{lyrics[:2200]}\n\n"
-            f"#Malecon #MaleconOficial #PopLatino #MusicaPlayera #AcousticPop #NuevaMusica"
+            f"#Malecon #MaleconOficial #PopLatino #MusicaPlayera #AcousticPop #NuevaMusica{ai_hashtags_str}"
         )
         yt_url = _upload_to_youtube(video_file, yt_title, yt_desc, tags, thumb_file if thumb_file.is_file() else None, privacy=args.privacy, is_short=False) if args.upload_youtube else ""
         if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
