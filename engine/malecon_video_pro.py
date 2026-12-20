@@ -115,8 +115,69 @@ def _ensure_bright_caribbean_image(img_path: Path, min_luma: float = 42.0) -> No
         pass
 
 
+_USED_PEXELS_IDS: set[int] = set()
+
+
+def _fetch_pexels_video_clip(query: str, out_mp4: Path, duration: float, width: int, height: int) -> Optional[Path]:
+    """Capa 1 ($0): Descarga video REAL HD en movimiento de Pexels Video API (playas, guitarra, café, baile, atardecer)."""
+    api_key = os.getenv("PEXELS_API_KEY", "").strip()
+    if not api_key:
+        return None
+    import requests
+    orient = "landscape" if width >= height else "portrait"
+    try:
+        r = requests.get(
+            "https://api.pexels.com/videos/search",
+            headers={"Authorization": api_key},
+            params={"query": query, "orientation": orient, "per_page": 10},
+            timeout=15,
+        )
+        if r.status_code != 200:
+            return None
+        videos = [v for v in ((r.json() or {}).get("videos") or []) if v.get("id") not in _USED_PEXELS_IDS]
+        if not videos:
+            return None
+        vid = random.choice(videos[:5])
+        _USED_PEXELS_IDS.add(int(vid["id"]))
+        files = sorted(
+            [f for f in (vid.get("video_files") or []) if f.get("file_type") == "video/mp4" and (f.get("width") or 0) >= 720],
+            key=lambda f: abs((f.get("width") or 0) - width),
+        )
+        if not files:
+            return None
+        dl_url = files[0].get("link")
+        raw_mp4 = out_mp4.with_suffix(".raw.mp4")
+        vr = requests.get(dl_url, stream=True, timeout=45)
+        if vr.status_code != 200:
+            return None
+        with open(raw_mp4, "wb") as fh:
+            for chunk in vr.iter_content(65536):
+                fh.write(chunk)
+        if raw_mp4.stat().st_size < 40000:
+            raw_mp4.unlink(missing_ok=True)
+            return None
+        vf = (
+            f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},"
+            f"eq=contrast=1.08:saturation=1.18:brightness=0.01,unsharp=5:5:0.55,vignette=PI/7,fps={FPS}"
+        )
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(raw_mp4),
+                "-vf", vf, "-t", f"{duration:.3f}",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-an",
+                str(out_mp4),
+            ],
+            check=True, timeout=90,
+        )
+        raw_mp4.unlink(missing_ok=True)
+        return out_mp4 if out_mp4.is_file() and out_mp4.stat().st_size > 20000 else None
+    except Exception as exc:
+        logger.debug("Pexels video fallback (%s): %s", query, exc)
+        return None
+
+
 def _generate_scene_image(prompt_en: str, out_jpg: Path, width: int, height: int, seed: int) -> Path:
-    """Genera escena 100% única ($0): Pollinations AI (sin &model=flux) -> degradado cálido PIL de respaldo."""
+    """Genera escena 100% real/única ($0): FLUX.1-schnell (HF ZeroGPU) -> Pollinations AI -> Pexels Photo HD -> degradado."""
     out_jpg.parent.mkdir(parents=True, exist_ok=True)
     if out_jpg.is_file() and out_jpg.stat().st_size > 15000:
         return out_jpg
@@ -128,50 +189,93 @@ def _generate_scene_image(prompt_en: str, out_jpg: Path, width: int, height: int
         flags=re.IGNORECASE,
     ).strip()
     final_p = f"{clean_p[:380]}, warm sunlit Latin pop music video cinematography, 35mm Kodak film look, vibrant turquoise and amber colors, zero text, no watermark"
-    w_req, h_req = (1280, 720) if width >= height else (768, 1344)
+    w_req, h_req = (1024, 576) if width >= height else (576, 1024)
 
-    for attempt in range(3):
+    def _save_cropped(raw_bytes: bytes) -> bool:
+        tmp = out_jpg.with_suffix(".raw")
+        tmp.write_bytes(raw_bytes)
+        with Image.open(tmp) as im:
+            im = im.convert("RGB")
+            src_r = im.width / max(1, im.height)
+            tgt_r = width / height
+            if src_r > tgt_r:
+                nw = int(im.height * tgt_r)
+                left = (im.width - nw) // 2
+                im = im.crop((left, 0, left + nw, im.height))
+            else:
+                nh = int(im.width / tgt_r)
+                top = int((im.height - nh) * 0.25)
+                im = im.crop((0, top, im.width, top + nh))
+            im = im.resize((width, height), Image.Resampling.LANCZOS)
+            im.save(out_jpg, format="JPEG", quality=92)
+        tmp.unlink(missing_ok=True)
+        _ensure_bright_caribbean_image(out_jpg)
+        return out_jpg.is_file() and out_jpg.stat().st_size > 15000
+
+    # Capa 1: FLUX.1-schnell vía HF ZeroGPU (usando tus tokens de brain/hf_tokens.json)
+    try:
+        from gradio_client import Client
+        hf_file = ROOT / "brain" / "hf_tokens.json"
+        tokens = json.loads(hf_file.read_text(encoding="utf-8")) if hf_file.is_file() else []
+        tok_list = [t.get("token") if isinstance(t, dict) else str(t) for t in (tokens if isinstance(tokens, list) else [])]
+        for tk in tok_list[:2]:
+            try:
+                cli = Client("black-forest-labs/FLUX.1-schnell", token=tk or None)
+                res = cli.predict(prompt=final_p, seed=int(seed) % 2147483647, randomize_seed=False, width=w_req, height=h_req, num_inference_steps=4, api_name="/infer")
+                fp = res[0] if isinstance(res, (list, tuple)) else res
+                if isinstance(fp, dict):
+                    fp = fp.get("path") or fp.get("url")
+                if fp and Path(str(fp)).is_file() and _save_cropped(Path(str(fp)).read_bytes()):
+                    return out_jpg
+            except Exception:
+                continue
+    except Exception:
+        pass
+
+    # Capa 2: Pollinations AI con Mozilla/5.0
+    for attempt in range(2):
         cur_seed = (int(seed) + attempt * 131) % 2147483647
         url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(final_p)}?width={w_req}&height={h_req}&seed={cur_seed}&nologo=true"
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "MaleconMusicStudio/2.0"})
-            with urllib.request.urlopen(req, timeout=45) as resp:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0.0.0 Safari/537.36"})
+            with urllib.request.urlopen(req, timeout=40) as resp:
                 data = resp.read()
                 ctype = (resp.headers.get("Content-Type") or "image").lower()
-            if len(data) > 15000 and "image" in ctype:
-                tmp = out_jpg.with_suffix(".raw")
-                tmp.write_bytes(data)
-                with Image.open(tmp) as im:
-                    im = im.convert("RGB")
-                    # Recorte inteligente para llenar width x height sin bordes negros
-                    src_r = im.width / max(1, im.height)
-                    tgt_r = width / height
-                    if src_r > tgt_r:
-                        nw = int(im.height * tgt_r)
-                        left = (im.width - nw) // 2
-                        im = im.crop((left, 0, left + nw, im.height))
-                    else:
-                        nh = int(im.width / tgt_r)
-                        top = int((im.height - nh) * 0.25)
-                        im = im.crop((0, top, im.width, top + nh))
-                    im = im.resize((width, height), Image.Resampling.LANCZOS)
-                    im.save(out_jpg, format="JPEG", quality=92)
-                tmp.unlink(missing_ok=True)
-                _ensure_bright_caribbean_image(out_jpg)
+            if len(data) > 15000 and "image" in ctype and _save_cropped(data):
                 return out_jpg
         except Exception as exc:
             logger.debug("Pollinations intento %d falló: %s", attempt + 1, exc)
-            time.sleep(1.5 * (attempt + 1))
+            time.sleep(1.5)
 
-    # Respaldo cálido caribeño garantizado (nunca falla FFmpeg)
+    # Capa 3: Pexels Photo HD (caribe / música / atardecer) — garantiza fotografía real NUNCA degradado
+    pexels_key = os.getenv("PEXELS_API_KEY", "").strip()
+    if pexels_key:
+        try:
+            import requests
+            orient = "landscape" if width >= height else "portrait"
+            q_terms = ["caribbean beach sunset", "acoustic guitar beach", "tropical sea golden hour", "coffee morning sunrise", "friends beach sunset"]
+            r = requests.get(
+                "https://api.pexels.com/v1/search",
+                headers={"Authorization": pexels_key},
+                params={"query": q_terms[seed % len(q_terms)], "orientation": orient, "per_page": 10},
+                timeout=15,
+            )
+            photos = (r.json() or {}).get("photos") or [] if r.status_code == 200 else []
+            if photos:
+                img_u = photos[seed % len(photos)].get("src", {}).get("large2x") or photos[0].get("src", {}).get("large")
+                if img_u:
+                    ir = requests.get(img_u, timeout=20)
+                    if ir.status_code == 200 and len(ir.content) > 15000 and _save_cropped(ir.content):
+                        return out_jpg
+        except Exception:
+            pass
+
+    # Respaldo final PIL
     im = Image.new("RGB", (width, height), (28, 115, 145))
     draw = ImageDraw.Draw(im)
     for y in range(height):
         t = y / max(1, height - 1)
-        r_c = int(245 * (1 - t) + 18 * t)
-        g_c = int(165 * (1 - t) + 95 * t)
-        b_c = int(92 * (1 - t) + 135 * t)
-        draw.line([(0, y), (width, y)], fill=(r_c, g_c, b_c))
+        draw.line([(0, y), (width, y)], fill=(int(245 * (1 - t) + 18 * t), int(165 * (1 - t) + 95 * t), int(92 * (1 - t) + 135 * t)))
     im.save(out_jpg, format="JPEG", quality=90)
     return out_jpg
 
@@ -394,17 +498,37 @@ def produce_malecon_long_video(
     clips: List[Path] = []
     first_img: Optional[Path] = None
 
-    logger.info("🎬 [Malecón VideoPro 16:9] Generando %d escenas únicas (%.1fs c/u) para '%s'...", num_scenes, scene_dur, title)
+    pexels_queries = [
+        "caribbean beach sunset ocean waves", "acoustic guitar playing sunset", "pouring hot coffee morning sunlight",
+        "couple dancing beach golden hour", "tropical palm trees ocean breeze", "friends laughing beach sunset",
+        "wooden pier turquoise sea", "beach bonfire night warm light", "colorful coastal town street",
+        "hammock tropical beach sea", "sailing boat turquoise water", "sunrise ocean waves golden",
+    ]
+    _USED_PEXELS_IDS.clear()
+    logger.info("🎬 [Malecón VideoPro 16:9] Generando %d escenas reales HD + IA (%.1fs c/u) para '%s'...", num_scenes, scene_dur, title)
     for i, pr in enumerate(prompts):
         img_p = scenes_dir / f"scene_{i+1:02d}.jpg"
         clip_p = scenes_dir / f"clip_{i+1:02d}.mp4"
-        _generate_scene_image(pr, img_p, 1920, 1080, seed=base_seed + i * 73)
-        if first_img is None:
-            first_img = img_p
-        _render_motion_clip(img_p, clip_p, scene_dur + 0.15, 1920, 1080, motion_idx=i)
-        clips.append(clip_p)
+        # Intentar video REAL en movimiento HD de Pexels primero (da look real de videoclip MTV/YouTube)
+        q_vid = pexels_queries[(base_seed + i) % len(pexels_queries)]
+        real_clip = _fetch_pexels_video_clip(q_vid, clip_p, scene_dur + 0.15, 1920, 1080)
+        if real_clip and real_clip.is_file():
+            clips.append(real_clip)
+            if first_img is None:
+                subprocess.run(
+                    ["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.0", "-i", str(real_clip), "-vframes", "1", "-q:v", "2", str(img_p)],
+                    timeout=20,
+                )
+                if img_p.is_file():
+                    first_img = img_p
+        else:
+            _generate_scene_image(pr, img_p, 1920, 1080, seed=base_seed + i * 73)
+            if first_img is None:
+                first_img = img_p
+            _render_motion_clip(img_p, clip_p, scene_dur + 0.15, 1920, 1080, motion_idx=i)
+            clips.append(clip_p)
 
-    # Concatenar clips + audio maestro + subtítulos karaoke
+    # Concatenar clips + título cinematográfico de apertura (0.5s - 5.2s) + subtítulos karaoke
     concat_file = scenes_dir / "concat.txt"
     concat_file.write_text("\n".join(f"file '{c.as_posix()}'" for c in clips), encoding="utf-8")
     raw_vid = scenes_dir / "raw_16_9.mp4"
@@ -413,21 +537,43 @@ def produce_malecon_long_video(
         check=True, timeout=180,
     )
 
+    # Overlay PNG de Título Oficial Cinematográfico para los primeros 5 segundos
+    title_ov = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0))
+    td = ImageDraw.Draw(title_ov)
+    f_band = _get_font(42, bold=True)
+    f_song = _get_font(96 if len(title) <= 18 else 74, bold=True)
+    f_sub = _get_font(28, bold=False)
+    td.rounded_rectangle([460, 340, 1460, 650], radius=28, fill=(10, 18, 28, 165), outline=(245, 195, 65, 220), width=3)
+    b_txt = "M A L E C Ó N"
+    bb = td.textbbox((0, 0), b_txt, font=f_band)
+    td.text(((1920 - (bb[2] - bb[0])) // 2, 375), b_txt, font=f_band, fill=(245, 195, 65, 255))
+    s_txt = title.upper()[:32]
+    sb = td.textbbox((0, 0), s_txt, font=f_song)
+    td.text(((1920 - (sb[2] - sb[0])) // 2, 445), s_txt, font=f_song, fill=(255, 252, 240, 255))
+    sub_txt = "VIDEO OFICIAL  •  @MALECONOFICIAL"
+    subb = td.textbbox((0, 0), sub_txt, font=f_sub)
+    td.text(((1920 - (subb[2] - subb[0])) // 2, 575), sub_txt, font=f_sub, fill=(220, 232, 245, 235))
+    title_png = scenes_dir / "title_card_16_9.png"
+    title_ov.save(title_png, format="PNG")
+
     lines = _clean_singable_lines(lyrics)
     ass_path = _write_karaoke_ass(lines, total_dur, release_dir / "subtitles_lyrics_16_9.ass", is_vertical=False)
 
     final_mp4 = release_dir / "video_youtube_16_9.mp4"
-    vf_chain = f"fade=t=in:st=0:d=0.6,fade=t=out:st={max(1.0, total_dur - 1.2):.2f}:d=1.2"
-    if ass_path and ass_path.is_file():
-        esc_ass = str(ass_path).replace("\\", "/").replace(":", "\\:")
-        vf_chain = f"ass='{esc_ass}',{vf_chain}"
+    esc_ass = str(ass_path).replace("\\", "/").replace(":", "\\:") if (ass_path and ass_path.is_file()) else ""
+    fc = (
+        "[1:v]format=rgba,fade=t=in:st=0.4:d=0.6:alpha=1,fade=t=out:st=4.6:d=0.7:alpha=1[tcard];"
+        "[0:v][tcard]overlay=0:0:enable='between(t,0.3,5.5)'"
+        + (f",ass='{esc_ass}'" if esc_ass else "")
+        + f",fade=t=in:st=0:d=0.5,fade=t=out:st={max(1.0, total_dur - 1.2):.2f}:d=1.2[vout]"
+    )
 
     subprocess.run(
         [
             "ffmpeg", "-y", "-loglevel", "error",
-            "-i", str(raw_vid), "-i", str(audio_path),
-            "-vf", vf_chain,
-            "-map", "0:v:0", "-map", "1:a:0",
+            "-i", str(raw_vid), "-loop", "1", "-i", str(title_png), "-i", str(audio_path),
+            "-filter_complex", fc,
+            "-map", "[vout]", "-map", "2:a:0",
             "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart",
             "-t", f"{total_dur:.2f}",
@@ -472,16 +618,32 @@ def produce_malecon_promo_short(
     prompts = _build_storyboard_prompts(title, f"{theme} (promo clip #{variant_idx + 1})", lyrics, num_cuts)
     base_seed = int(hashlib.md5(f"{title}|short|{variant_idx}|{time.time_ns()}".encode("utf-8", errors="ignore")).hexdigest()[:8], 16) % 900000
 
+    pexels_short_q = [
+        "tropical beach sunset ocean", "acoustic guitar playing", "morning coffee sunlight",
+        "dancing beach sunset", "palm trees ocean breeze", "sunset waves golden hour",
+    ]
+    _USED_PEXELS_IDS.clear()
     clips: List[Path] = []
     first_img: Optional[Path] = None
     for i, pr in enumerate(prompts):
         img_p = sh_dir / f"sh_{i+1:02d}.jpg"
         clip_p = sh_dir / f"sh_{i+1:02d}.mp4"
-        _generate_scene_image(pr, img_p, 1080, 1920, seed=base_seed + i * 89)
-        if first_img is None:
-            first_img = img_p
-        _render_motion_clip(img_p, clip_p, cut_dur + 0.1, 1080, 1920, motion_idx=i + variant_idx)
-        clips.append(clip_p)
+        real_clip = _fetch_pexels_video_clip(pexels_short_q[(base_seed + i) % len(pexels_short_q)], clip_p, cut_dur + 0.1, 1080, 1920)
+        if real_clip and real_clip.is_file():
+            clips.append(real_clip)
+            if first_img is None:
+                subprocess.run(
+                    ["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.8", "-i", str(real_clip), "-vframes", "1", "-q:v", "2", str(img_p)],
+                    timeout=20,
+                )
+                if img_p.is_file():
+                    first_img = img_p
+        else:
+            _generate_scene_image(pr, img_p, 1080, 1920, seed=base_seed + i * 89)
+            if first_img is None:
+                first_img = img_p
+            _render_motion_clip(img_p, clip_p, cut_dur + 0.1, 1080, 1920, motion_idx=i + variant_idx)
+            clips.append(clip_p)
 
     concat_file = sh_dir / "concat.txt"
     concat_file.write_text("\n".join(f"file '{c.as_posix()}'" for c in clips), encoding="utf-8")
