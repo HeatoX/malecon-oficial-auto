@@ -41,7 +41,7 @@ except ImportError:
     sys.path.insert(0, str(ROOT_DIR))
     import config
 
-DEFAULT_MUSIC_BASE_DIR = Path(r"C:\Users\PABLO\Desktop\Banda Msuical\musica para subir a youtube")
+DEFAULT_MUSIC_BASE_DIR = Path(__file__).resolve().parent.parent / "musica para subir a youtube"
 
 # Tamaños en bytes de clips antiguos ("Sabor a Calma") bloqueados permanentemente para evitar repetición
 BANNED_FILE_SIZES: Set[int] = {
@@ -1683,7 +1683,7 @@ class MusicVideoDirector:
         try:
             import sys
             import shutil
-            root_banda = Path(r"C:\Users\PABLO\Desktop\Banda Msuical")
+            root_banda = Path(__file__).resolve().parent.parent
             if str(root_banda) not in sys.path:
                 sys.path.insert(0, str(root_banda))
 
@@ -2788,7 +2788,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if force or not bg_16_9.exists() or not bg_9_16.exists():
             print(f"🎨 [Miniaturas] Generando arte de fondo temático único por IA para '{track_title}'...")
             try:
-                root_banda = Path(r"C:\Users\PABLO\Desktop\Banda Msuical")
+                root_banda = Path(__file__).resolve().parent.parent
                 if str(root_banda) not in sys.path:
                     sys.path.insert(0, str(root_banda))
                 from engine.image_studio import KaijuImageStudio
@@ -2877,7 +2877,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         fonts_dir = Path(__file__).resolve().parent.parent / "assets" / "fonts"
         font_bold_path = fonts_dir / "Montserrat-Bold.ttf"
         if not font_bold_path.exists():
-            font_bold_path = Path(r"C:\Windows\Fonts\arialbd.ttf")
+            for fb_font in (Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"), Path(r"C:\Windows\Fonts\arialbd.ttf")):
+                if fb_font.exists():
+                    font_bold_path = fb_font
+                    break
 
         wave_hex = theme_info.get("wave_hex", "0xFFE082").replace("0x", "")
         try:
