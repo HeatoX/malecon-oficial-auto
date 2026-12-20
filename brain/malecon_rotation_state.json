@@ -3,7 +3,9 @@
     "Café Con Baile",
     "La Vecina del Tercero"
   ],
-  "promo_counts": {},
+  "promo_counts": {
+    "Arroz Con Huevo": 1
+  },
   "history": [
     {
       "date": "2026-12-20T04:41:28",
@@ -16,6 +18,12 @@
       "mode": "cancion",
       "title": "La Vecina del Tercero",
       "youtube": "https://youtu.be/7EgHtGkSB2I"
+    },
+    {
+      "date": "2026-12-20T21:39:26",
+      "mode": "short",
+      "title": "Arroz Con Huevo",
+      "youtube": "https://youtube.com/shorts/EOMqfsWNZu0"
     }
   ],
   "analytics_insights": {
