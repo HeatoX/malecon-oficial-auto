@@ -1,0 +1,24 @@
+# Secrets & Tokens (NEVER commit)
+.env
+config/.env
+client_secrets.json
+brain/youtube_token_malecon.json
+brain/hf_tokens.json
+*.pickle
+
+# Heavy media & generated outputs
+musica para subir a youtube/
+output/
+*.mp4
+*.wav
+*.mp3
+*.m4a
+*.mov
+*.zip
+
+# Python & DB caches
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.db

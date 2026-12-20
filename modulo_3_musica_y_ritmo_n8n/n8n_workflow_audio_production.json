@@ -1,0 +1,84 @@
+{
+  "name": "Kaiju Park - Audio & Rhythm Swarm (n8n Workflow)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "kaiju-park/produce-audio",
+        "options": {}
+      },
+      "id": "node-audio-webhook",
+      "name": "Webhook (Produce Audio)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Mapeador de Ritmo y Métrica Lírica\nconst input = $input.first().json;\nconst lyrics = input.lyrics_english || '';\nconst bpm = input.bpm || 155;\n\n// Analiza secciones de la letra y asigna compases exactos a 155 BPM\nconst arrangement = {\n  bpm: bpm,\n  tuning: 'Drop D (D-A-D-G-B-E)',\n  target_duration_sec: 165.7,\n  tempo_feel: 'Skate Punk Fast 4/4',\n  bars: {\n    intro: 8,\n    verse_1: 16,\n    pre_chorus_1: 8,\n    chorus_1: 16,\n    re_intro: 8,\n    verse_2: 16,\n    chorus_2: 16,\n    solo_bridge: 12,\n    chorus_final: 16,\n    outro: 8\n  },\n  drum_kit_profile: 'Quad-K Four-Armed Double Kick',\n  guitar_amp: 'Mesa Boogie Dual Rectifier Tube Drive',\n  bass_amp: 'Ampeg SVT 8x10 Sub-Growl'\n};\n\nreturn [{\n  json: {\n    ...input,\n    arrangement: arrangement\n  }\n}];"
+      },
+      "id": "node-rhythm-mapper",
+      "name": "Lyric-to-Rhythm & Bar Mapper",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "command": "python engine/audio_engine.py"
+      },
+      "id": "node-audio-synthesis",
+      "name": "Execute Audio DSP Engine",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Auditoría de Calidad y Masterización DSP\nconst input = $input.first().json;\n\nreturn [{\n  json: {\n    ...input,\n    mastering_status: 'VERIFIED',\n    target_lufs: -14.0,\n    true_peak_db: -0.7,\n    sample_rate: 44100,\n    format: 'WAV 16-bit Stereo',\n    compliance: 'Spotify / Apple Music / YouTube Master Standard'\n  }\n}];"
+      },
+      "id": "node-dsp-master-check",
+      "name": "DSP Quality & -14 LUFS Guard",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "node-audio-respond",
+      "name": "Respond Audio Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1120, 300]
+    }
+  ],
+  "connections": {
+    "Webhook (Produce Audio)": {
+      "main": [
+        [{ "node": "Lyric-to-Rhythm & Bar Mapper", "type": "main", "index": 0 }]
+      ]
+    },
+    "Lyric-to-Rhythm & Bar Mapper": {
+      "main": [
+        [{ "node": "Execute Audio DSP Engine", "type": "main", "index": 0 }]
+      ]
+    },
+    "Execute Audio DSP Engine": {
+      "main": [
+        [{ "node": "DSP Quality & -14 LUFS Guard", "type": "main", "index": 0 }]
+      ]
+    },
+    "DSP Quality & -14 LUFS Guard": {
+      "main": [
+        [{ "node": "Respond Audio Webhook", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

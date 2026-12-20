@@ -1,0 +1,283 @@
+"""
+Orquestador Cloud 100% Autónomo ($0) — MALECÓN (@MaleconOficial).
+
+Modos:
+- `--mode cancion`: Elige una canción inédita de MALECON_SONGS (39 canciones) o compone una nueva con Gemini,
+  produce el audio maestro con YuE 2 (Fórmula #039 Vitamina Sol, 112 BPM, D Major),
+  genera el Videoclip Cinematográfico 16:9 (16-20 escenas dinámicas a 30 FPS + Karaoke + Miniatura Alto CTR),
+  publica en YouTube (@MaleconOficial) y guarda el audio en caché para los Shorts promocionales de la semana.
+- `--mode short`: Toma la canción activa (o produce una nueva del catálogo) y extrae un trozo promocional
+  distinto (Coro 1 / Clímax / Hook, 24s, 6 cortes 9:16 + gancho + karaoke + CTA a la canción completa),
+  lo publica en YouTube Shorts (@MaleconOficial) y lo envía a Telegram.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import logging
+import os
+import random
+import re
+import sys
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s", datefmt="%H:%M:%S")
+logger = logging.getLogger("Malecon.CloudRunner")
+
+STATE_FILE = ROOT / "brain" / "malecon_rotation_state.json"
+TOKEN_FILE = ROOT / "brain" / "youtube_token_malecon.json"
+
+
+def _load_state() -> Dict[str, Any]:
+    if STATE_FILE.is_file():
+        try:
+            return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"used_songs": [], "promo_counts": {}, "history": []}
+
+
+def _save_state(state: Dict[str, Any]) -> None:
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    state["history"] = state.get("history", [])[-300:]
+    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def _slugify(title: str) -> str:
+    return re.sub(r"[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+", "_", title.strip()).strip("_")[:48] or "Malecon_Track"
+
+
+def _pick_fresh_song(state: Dict[str, Any], forced_title: str = "") -> Dict[str, Any]:
+    from brain.malecon_catalog import MALECON_SONGS, MALECON_PROFILE
+    from brain.malecon_growth_analyst import classify_malecon_vibe
+
+    if forced_title:
+        for s in MALECON_SONGS:
+            if s["title"].lower().strip() == forced_title.lower().strip():
+                return {**MALECON_PROFILE, **s}
+
+    used = {t.lower().strip() for t in state.get("used_songs", [])}
+    unused = [s for s in MALECON_SONGS if s["title"].lower().strip() not in used]
+    if unused:
+        weights = ((state.get("analytics_insights") or {}).get("vibe_weights") or {})
+        if weights:
+            w_list = [float(weights.get(classify_malecon_vibe(f"{s['title']} {s.get('theme','')}"), 1.0)) for s in unused]
+            chosen = random.choices(unused, weights=w_list, k=1)[0]
+            return {**MALECON_PROFILE, **chosen}
+        return {**MALECON_PROFILE, **unused[0]}
+
+    # Si se completaron las 39 canciones del catálogo, componer 1 canción 100% nueva con Gemini
+    try:
+        from brain.malecon_ai_composer import generate_malecon_song_with_gemini
+        new_song = generate_malecon_song_with_gemini()
+        if isinstance(new_song, dict) and new_song.get("title") and new_song.get("lyrics"):
+            return {**MALECON_PROFILE, **new_song}
+    except Exception as exc:
+        logger.warning("Compositor Gemini fallback: %s", exc)
+
+    return {**MALECON_PROFILE, **random.choice(MALECON_SONGS)}
+
+
+def _produce_audio_master(song: Dict[str, Any], out_wav: Path) -> Path:
+    """Genera 4_AUDIO_MASTER_ESTUDIO.wav usando RhythmAndSoundEngine (YuE 2 Fórmula #039 Vitamina Sol)."""
+    if out_wav.is_file() and out_wav.stat().st_size > 200_000:
+        return out_wav
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    from modulo_3_musica_y_ritmo_n8n.rhythm_and_sound_engine import RhythmAndSoundEngine
+
+    eng = RhythmAndSoundEngine(song_number=random.randint(100, 999), is_malecon=True)
+    lyrics_data = {
+        "title": song["title"],
+        "theme": song.get("theme", ""),
+        "lyrics": song.get("lyrics", ""),
+        "band_name": "Malecón",
+        "bpm": song.get("bpm", 112),
+        "key": song.get("key", "D Major"),
+        "style_prompt": song.get("style_prompt", ""),
+        "is_acoustic_latin": True,
+    }
+    res = eng.produce_soundtrack_from_lyrics(lyrics_data, str(out_wav))
+    res_p = Path(res[0] if isinstance(res, tuple) else (res or out_wav))
+    if not res_p.is_file() or res_p.stat().st_size < 100_000:
+        raise RuntimeError(f"Audio maestro de Malecón no se generó correctamente: {res_p}")
+    logger.info("🎵 Audio maestro Malecón listo: %s (%.1f MB)", res_p.name, res_p.stat().st_size / (1024 * 1024))
+    return res_p
+
+
+def _upload_to_youtube(
+    video_path: Path,
+    title: str,
+    description: str,
+    tags: List[str],
+    thumbnail_path: Optional[Path] = None,
+    privacy: str = "public",
+    is_short: bool = False,
+) -> str:
+    if not TOKEN_FILE.is_file() or TOKEN_FILE.stat().st_size < 20:
+        logger.info("ℹ️ Sin token OAuth de @MaleconOficial (%s): subida YouTube omitida.", TOKEN_FILE.name)
+        return ""
+
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    creds = Credentials.from_authorized_user_file(str(TOKEN_FILE))
+    if creds.expired and creds.refresh_token:
+        creds.refresh(Request())
+        TOKEN_FILE.write_text(creds.to_json(), encoding="utf-8")
+
+    yt = build("youtube", "v3", credentials=creds)
+    body = {
+        "snippet": {
+            "title": title[:98],
+            "description": description[:4900],
+            "tags": tags[:25],
+            "categoryId": "10",  # Music
+            "defaultLanguage": "es",
+            "defaultAudioLanguage": "es",
+        },
+        "status": {
+            "privacyStatus": privacy,
+            "selfDeclaredMadeForKids": False,
+            "embeddable": True,
+        },
+    }
+    media = MediaFileUpload(str(video_path), mimetype="video/mp4", chunksize=4 * 1024 * 1024, resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+
+    vid_id = resp["id"]
+    url = f"https://youtube.com/shorts/{vid_id}" if is_short else f"https://youtu.be/{vid_id}"
+    logger.info("🚀 Publicado en YouTube (@MaleconOficial): %s", url)
+
+    if thumbnail_path and thumbnail_path.is_file():
+        try:
+            yt.thumbnails().set(videoId=vid_id, media_body=MediaFileUpload(str(thumbnail_path), mimetype="image/jpeg")).execute()
+            logger.info("🖼️ Miniatura subida correctamente.")
+        except Exception as exc:
+            logger.warning("⚠️ Error subiendo miniatura: %s", exc)
+    return url
+
+
+def _notify_telegram(video_path: Path, title: str, yt_url: str, mode: str) -> None:
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        return
+    import requests
+
+    label = "SHORT PROMOCIONAL 9:16" if mode == "short" else "VIDEOCLIP OFICIAL 16:9"
+    caption = f"🌊🎸 *MALECÓN — {label}*\n\n🎵 *{title}*\n" + (f"🚀 *YouTube:* {yt_url}\n" if yt_url else "")
+    api = f"https://api.telegram.org/bot{token}"
+    try:
+        if video_path.is_file() and (video_path.stat().st_size / (1024 * 1024)) <= 49.0:
+            with open(video_path, "rb") as vf:
+                requests.post(
+                    f"{api}/sendVideo",
+                    data={"chat_id": chat_id, "caption": caption[:1000], "parse_mode": "Markdown", "supports_streaming": "true"},
+                    files={"video": (video_path.name, vf, "video/mp4")},
+                    timeout=180,
+                ).raise_for_status()
+        else:
+            requests.post(f"{api}/sendMessage", json={"chat_id": chat_id, "text": caption, "parse_mode": "Markdown"}, timeout=30).raise_for_status()
+        logger.info("✅ Notificación enviada a Telegram.")
+    except Exception as exc:
+        logger.warning("Telegram omitido: %s", exc)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Malecón (@MaleconOficial) — Cloud Autonomous Runner ($0)")
+    parser.add_argument("--mode", choices=["cancion", "short"], default="short")
+    parser.add_argument("--title", type=str, default="")
+    parser.add_argument("--upload-youtube", action="store_true")
+    parser.add_argument("--privacy", type=str, default=os.getenv("YOUTUBE_PRIVACY", "public"))
+    args = parser.parse_args()
+
+    t0 = time.time()
+    state = _load_state()
+
+    # Bot Analista Musical Semanal
+    try:
+        from brain.malecon_growth_analyst import run_malecon_growth_analysis, should_run_weekly_analysis
+        if args.upload_youtube and should_run_weekly_analysis(state):
+            run_malecon_growth_analysis(state, notify_telegram=True)
+    except Exception:
+        pass
+
+    from engine.malecon_video_pro import produce_malecon_long_video, produce_malecon_promo_short
+
+    song = _pick_fresh_song(state, forced_title=args.title)
+    title = song["title"]
+    theme = song.get("theme", "Música acústica latina playera de Malecón")
+    lyrics = song.get("lyrics", "")
+
+    slug = _slugify(title)
+    release_dir = ROOT / "musica para subir a youtube" / f"MALECON_CLOUD_{slug}"
+    release_dir.mkdir(parents=True, exist_ok=True)
+    audio_wav = _produce_audio_master(song, release_dir / "4_AUDIO_MASTER_ESTUDIO.wav")
+
+    tags = [
+        "Malecón", "MaleconOficial", "Musica Latina", "Pop Acustico", "Musica Playera",
+        "Latin Acoustic Pop", "Camilo", "Pedro Capo", "Rawayana", "Buena Vibra", title,
+    ]
+
+    if args.mode == "cancion":
+        res = produce_malecon_long_video(release_dir, audio_wav, title, theme, lyrics)
+        video_file = res["video_16_9"]
+        thumb_file = res["thumbnail"]
+        yt_title = f"Malecón — {title} (Video Oficial) 🌊🎸"
+        yt_desc = (
+            f"🌊🎸 Escucha '{title}', el nuevo lanzamiento oficial de MALECÓN.\n"
+            f"{theme}\n\n"
+            f"🔔 Suscríbete a @MaleconOficial para nueva música cada semana.\n\n"
+            f"📝 LETRA:\n{lyrics[:2200]}\n\n"
+            f"#Malecon #MaleconOficial #PopLatino #MusicaPlayera #AcousticPop #NuevaMusica"
+        )
+        yt_url = _upload_to_youtube(video_file, yt_title, yt_desc, tags, thumb_file, privacy=args.privacy, is_short=False) if args.upload_youtube else ""
+        if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
+            raise RuntimeError("Fallo publicando Videoclip Oficial de Malecón en YouTube.")
+        _notify_telegram(video_file, yt_title, yt_url, mode="cancion")
+        state.setdefault("used_songs", []).append(title)
+    else:
+        promo_counts = state.setdefault("promo_counts", {})
+        variant = int(promo_counts.get(title, 0))
+        res = produce_malecon_promo_short(release_dir, audio_wav, title, theme, lyrics, variant_idx=variant)
+        video_file = res["video_9_16"]
+        thumb_file = res["thumbnail"]
+        yt_title = f"Malecón — {title} 🌊🎸 #Shorts"
+        yt_desc = (
+            f"{res['hook']}\n\n"
+            f"🎵 Escucha la canción completa '{title}' en @MaleconOficial.\n"
+            f"#Shorts #Malecon #MaleconOficial #MusicaLatina #PopAcustico #BuenaVibra"
+        )
+        yt_url = _upload_to_youtube(video_file, yt_title, yt_desc, tags + ["Shorts"], thumb_file, privacy=args.privacy, is_short=True) if args.upload_youtube else ""
+        if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
+            raise RuntimeError("Fallo publicando Short Promocional de Malecón en YouTube.")
+        _notify_telegram(video_file, yt_title, yt_url, mode="short")
+        promo_counts[title] = variant + 1
+        if promo_counts[title] >= 2 and title not in state.get("used_songs", []):
+            state.setdefault("used_songs", []).append(title)
+
+    state.setdefault("history", []).append({
+        "date": datetime.datetime.now().isoformat(timespec="seconds"),
+        "mode": args.mode,
+        "title": title,
+        "youtube": yt_url,
+    })
+    _save_state(state)
+    logger.info("✨ Malecón [%s] completado en %.1fs", args.mode.upper(), time.time() - t0)
+
+
+if __name__ == "__main__":
+    main()

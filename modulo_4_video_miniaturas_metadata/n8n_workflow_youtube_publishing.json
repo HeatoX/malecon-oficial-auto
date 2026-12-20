@@ -1,0 +1,73 @@
+{
+  "name": "Kaiju Park - YouTube Auto-Publish & Social Swarm (n8n Workflow)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "kaiju-park/publish-youtube",
+        "options": {}
+      },
+      "id": "node-yt-webhook",
+      "name": "Webhook (Publish to YouTube)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extraer datos empaquetados de 'musica para subir a youtube'\nconst input = $input.first().json;\n\nreturn [{\n  json: {\n    video_title: input.title ? `Kaiju Park - ${input.title} (Official Video)` : 'Kaiju Park - Atomic Skateboard',\n    video_path: input.video_16_9_path,\n    thumbnail_path: input.thumbnail_path,\n    shorts_path: input.video_shorts_path,\n    tags: ['Kaiju Park', 'Pop Punk', 'Blink 182 style', 'Green Day style', 'Simple Plan style', '2000s rock'],\n    privacy_status: 'public',\n    notify_subscribers: true\n  }\n}];"
+      },
+      "id": "node-yt-metadata-loader",
+      "name": "Load YouTube Package Metadata",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $json.video_title }}",
+        "description": "={{ $json.description }}",
+        "tags": "={{ $json.tags.join(',') }}"
+      },
+      "id": "node-yt-upload",
+      "name": "YouTube API v3 Uploader",
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'PUBLISHED', message: 'Video publicado exitosamente en YouTube' }) }}",
+        "options": {}
+      },
+      "id": "node-yt-respond",
+      "name": "Respond Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [900, 300]
+    }
+  ],
+  "connections": {
+    "Webhook (Publish to YouTube)": {
+      "main": [
+        [{ "node": "Load YouTube Package Metadata", "type": "main", "index": 0 }]
+      ]
+    },
+    "Load YouTube Package Metadata": {
+      "main": [
+        [{ "node": "YouTube API v3 Uploader", "type": "main", "index": 0 }]
+      ]
+    },
+    "YouTube API v3 Uploader": {
+      "main": [
+        [{ "node": "Respond Webhook", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
