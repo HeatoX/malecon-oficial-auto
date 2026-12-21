@@ -1,22 +1,33 @@
 {
-  "updated_at": "2026-12-20T17:06:31",
+  "updated_at": "2026-12-21T01:04:26",
   "channel": "MaleconOficial",
-  "subscribers": 10,
-  "delta_subs": 0,
+  "subscribers": 11,
+  "delta_subs": 1,
   "total_views": 3252,
   "delta_views": 0,
-  "video_count": 22,
+  "video_count": 23,
   "top_videos": [
+    {
+      "id": "EOMqfsWNZu0",
+      "title": "Malecón — Arroz Con Huevo 🌊🎸 #Shorts",
+      "published": "2026-12-20",
+      "views": 925,
+      "likes": 4,
+      "comments": 0,
+      "eng_pct": 0.43,
+      "vpd": 925.0,
+      "score": 1405.2
+    },
     {
       "id": "7EgHtGkSB2I",
       "title": "Malecón — La Vecina del Tercero (Video Oficial) 🌊🎸",
       "published": "2026-12-20",
-      "views": 2,
-      "likes": 1,
+      "views": 8,
+      "likes": 2,
       "comments": 0,
-      "eng_pct": 50.0,
-      "vpd": 2.0,
-      "score": 207.0
+      "eng_pct": 25.0,
+      "vpd": 8.0,
+      "score": 120.0
     },
     {
       "id": "i1ttLYt2S08",
@@ -30,6 +41,17 @@
       "score": 84.2
     },
     {
+      "id": "APjSXo2wP9I",
+      "title": "Malecón - El Ávila y el Mar (Videoclip Oficial)",
+      "published": "2026-12-05",
+      "views": 12,
+      "likes": 2,
+      "comments": 0,
+      "eng_pct": 16.67,
+      "vpd": 0.8,
+      "score": 75.9
+    },
+    {
       "id": "ogekX5Mn2pc",
       "title": "Malecón - Mango con Sal (Videoclip Oficial)",
       "published": "2026-10-22",
@@ -37,30 +59,8 @@
       "likes": 9,
       "comments": 0,
       "eng_pct": 0.66,
-      "vpd": 23.0,
-      "score": 73.1
-    },
-    {
-      "id": "eYNvWZp0KRg",
-      "title": "Malecón - Empanada de Queso",
-      "published": "2026-10-24",
-      "views": 7,
-      "likes": 1,
-      "comments": 0,
-      "eng_pct": 14.29,
-      "vpd": 0.1,
-      "score": 61.3
-    },
-    {
-      "id": "49RWXcviVd0",
-      "title": "Malecón - Mango con Sal (Videoclip Oficial)",
-      "published": "2026-10-22",
-      "views": 36,
-      "likes": 4,
-      "comments": 0,
-      "eng_pct": 11.11,
-      "vpd": 0.6,
-      "score": 61.3
+      "vpd": 22.6,
+      "score": 72.5
     }
   ],
   "weak_videos": [
@@ -83,8 +83,19 @@
       "likes": 1,
       "comments": 0,
       "eng_pct": 1.05,
-      "vpd": 1.6,
-      "score": 10.6
+      "vpd": 1.5,
+      "score": 10.4
+    },
+    {
+      "id": "KhzFOD9Givo",
+      "title": "Malecón - Velas en la Vereda (Videoclip Oficial)",
+      "published": "2026-10-25",
+      "views": 202,
+      "likes": 2,
+      "comments": 0,
+      "eng_pct": 0.99,
+      "vpd": 3.5,
+      "score": 17.2
     },
     {
       "id": "VH7h5xY36mc",
@@ -98,17 +109,6 @@
       "score": 17.3
     },
     {
-      "id": "KhzFOD9Givo",
-      "title": "Malecón - Velas en la Vereda (Videoclip Oficial)",
-      "published": "2026-10-25",
-      "views": 202,
-      "likes": 2,
-      "comments": 0,
-      "eng_pct": 0.99,
-      "vpd": 3.6,
-      "score": 17.4
-    },
-    {
       "id": "xjDEpw86dKk",
       "title": "Malecón - El Ávila y el Mar",
       "published": "2026-12-05",
@@ -116,8 +116,8 @@
       "likes": 1,
       "comments": 0,
       "eng_pct": 0.99,
-      "vpd": 6.7,
-      "score": 18.0
+      "vpd": 6.3,
+      "score": 17.4
     }
   ],
   "top_tags": [
@@ -127,8 +127,8 @@
     "trendingaudio",
     "estrenomusical",
     "mangoconsal",
-    "musica",
-    "cancion"
+    "arroz con huevo",
+    "buena vibra"
   ],
   "analytics_v2": {
     "available": false,
@@ -140,31 +140,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Malecón — [Narrativa Costumbrista o Cotidiana] (Video Oficial) [Emojis Caribeños]",
-      "Malecón - [Referencia Culinaria o Tropical Concreta] (Videoclip Oficial)",
-      "Malecón - [Sensación Positiva o 'Vibe'] #goodvibes #musicalatina (Shorts)"
+      "Malecón — [Metáfora Cotidiana/Comida Caribeña] 🌊🎸 #Shorts",
+      "POV: Suena este tema acústico mirando al mar 🌅 | Malecón — [Canción]",
+      "Malecón — [Canción] (Cuando te enamoras en la playa) [Video Oficial]"
     ],
     "thumbnail_guidelines": [
-      "Primer plano de los avatares con expresiones expresivas/cálidas, contrastados con fondos en paleta turquesa y amarillo solar caribeño.",
-      "Texto ultra-legible de máximo 3 palabras clave con contorno oscuro, destacando la frase o concepto más 'pegadizo' del tema.",
-      "Inclusión visible de elementos orgánicos y playeros (ukelele/guitarra de madera, frutas tropicales o mar) para fijar el subgénero al instante."
+      "Retrato animado de los personajes con expresiones carismáticas y paleta cálida caribeña (turquesa, amarillo solar, coral).",
+      "Texto de gancho ultracorto (máximo 3 palabras) con tipografía gruesa y limpia que contraste sobre el fondo playero.",
+      "Composición limpia sin saturación de logos, enfocando instrumentos acústicos y elementos tropicales visibles en móvil."
     ],
     "recommended_hashtags": [
-      "#goodvibes",
-      "#poplatino",
-      "#mangoconsal",
-      "#musicaacustica",
-      "#malecón"
+      "#PopLatino",
+      "#MusicaAcustica",
+      "#ShortsMusicales",
+      "#VibraCaribeña",
+      "#MaleconOficial"
     ],
     "topics_to_double_down": [
-      "Ganchos gastronómicos y costumbristas caribeños con tono pícaro y fresco (línea 'Mango con Sal' / 'Empanada de Queso').",
-      "Historias de amor y barrio cotidiano acústico con ritmo playero (estilo 'La Vecina del Tercero').",
-      "Himnos de desconexión y energía positiva veraniega estilo Camilo y Pedro Capó ('Vitamina Sol')."
+      "Metáforas culinarias y cotidianas caribeñas de humor ligero (estilo 'Mango con Sal' / 'Arroz con Huevo').",
+      "Micro-historias románticas acústicas de vibra relajada frente al mar.",
+      "Shorts con el coro exacto sincronizado con animación atractiva y letras en pantalla."
     ],
     "angles_to_avoid": [
-      "Títulos abstractos o introspectivos de una sola palabra ('Patalea') que no proyectan el mood playero ni provocan curiosidad.",
-      "Contaminación visual del título con ristras de hashtags genéricos en videoclips oficiales en lugar de títulos limpios."
+      "Títulos saturados de múltiples hashtags que reducen el CTR y diluyen el impacto narrativo.",
+      "Conceptos abstractos o introspectivos que desconectan de la promesa festiva y acústica de la banda."
     ],
-    "daily_action_summary": "Reorientamos el SEO y portadas hacia historias caribeñas cotidianas y limpiamos los títulos largos para elevar el CTR orgánico."
+    "estimated_monetization_date": "Julio–Octubre 2027",
+    "estimated_monthly_usd": "$200–$650 USD/mes",
+    "daily_action_summary": "Reenfocamos la estrategia en Shorts con metáforas cotidianas y limpiamos los títulos de hashtags spam para elevar el CTR orgánico."
   }
 }
