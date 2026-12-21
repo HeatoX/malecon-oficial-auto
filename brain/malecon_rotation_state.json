@@ -4,7 +4,8 @@
     "La Vecina del Tercero"
   ],
   "promo_counts": {
-    "Arroz Con Huevo": 1
+    "Arroz Con Huevo": 1,
+    "Primer Sueldo": 1
   },
   "history": [
     {
@@ -24,6 +25,12 @@
       "mode": "short",
       "title": "Arroz Con Huevo",
       "youtube": "https://youtube.com/shorts/EOMqfsWNZu0"
+    },
+    {
+      "date": "2026-12-21T21:36:55",
+      "mode": "short",
+      "title": "Primer Sueldo",
+      "youtube": "https://youtube.com/shorts/2AW6tGJhTns"
     }
   ],
   "analytics_insights": {
