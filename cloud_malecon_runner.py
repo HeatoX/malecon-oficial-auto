@@ -254,7 +254,7 @@ def _notify_telegram(video_path: Path, title: str, yt_url: str, mode: str) -> No
                     timeout=180,
                 ).raise_for_status()
         else:
-            requests.post(f"{api}/sendMessage", json={"chat_id": chat_id, "text": caption, "parse_mode": "Markdown"}, timeout=30).raise_for_status()
+            (_r := requests.post(f"{api}/sendMessage", json={"chat_id": chat_id, "text": caption, "parse_mode": "Markdown"}, timeout=30)).status_code != 200 and requests.post(f"{api}/sendMessage", json={"chat_id": chat_id, "text": caption.replace("*", "")}, timeout=30)
         logger.info("✅ Notificación enviada a Telegram.")
     except Exception as exc:
         logger.warning("Telegram omitido: %s", exc)
