@@ -5,7 +5,8 @@
   ],
   "promo_counts": {
     "Arroz Con Huevo": 1,
-    "Primer Sueldo": 1
+    "Primer Sueldo": 1,
+    "El Ávila y el Mar": 1
   },
   "history": [
     {
@@ -31,6 +32,12 @@
       "mode": "short",
       "title": "Primer Sueldo",
       "youtube": "https://youtube.com/shorts/2AW6tGJhTns"
+    },
+    {
+      "date": "2026-12-22T21:41:16",
+      "mode": "short",
+      "title": "El Ávila y el Mar",
+      "youtube": "https://youtube.com/shorts/Y7k8YS7k_Ys"
     }
   ],
   "analytics_insights": {
