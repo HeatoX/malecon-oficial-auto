@@ -105,6 +105,30 @@ def _pick_fresh_song(state: Dict[str, Any], forced_title: str = "") -> Dict[str,
     return {**MALECON_PROFILE, **random.choice(MALECON_SONGS)}
 
 
+def _pick_published_song_for_promo(state: Dict[str, Any], forced_title: str = "") -> Dict[str, Any]:
+    """Para Shorts promocionales: elige SOLO canciones QUE YA ESTÁN PUBLICADAS en @MaleconOficial (rotando las menos promocionadas)."""
+    from brain.malecon_catalog import MALECON_SONGS, MALECON_PROFILE
+
+    if forced_title:
+        for s in MALECON_SONGS:
+            if s["title"].lower().strip() == forced_title.lower().strip():
+                return {**MALECON_PROFILE, **s}
+
+    existing = list(state.get("used_songs", [])) + list(state.get("published_youtube_titles", []))
+    published = [s for s in MALECON_SONGS if _is_song_already_published(s["title"], existing)]
+    if published:
+        promo_counts = state.get("promo_counts") or {}
+        # Priorizar canciones ya publicadas con menos Shorts promocionales (rotación equilibrada)
+        min_c = min(int(promo_counts.get(s["title"], 0)) for s in published)
+        least_promoted = [s for s in published if int(promo_counts.get(s["title"], 0)) == min_c]
+        chosen = random.choice(least_promoted)
+        logger.info("🎬 [Promo Short Malecón] Promocionando canción YA PUBLICADA en el canal: '%s' (promos previas=%d)", chosen["title"], min_c)
+        return {**MALECON_PROFILE, **chosen}
+
+    logger.warning("Sin canciones publicadas coincidentes en catálogo; usando fallback fresh.")
+    return _pick_fresh_song(state, forced_title=forced_title)
+
+
 def _produce_audio_master(song: Dict[str, Any], out_wav: Path) -> Path:
     """Genera 4_AUDIO_MASTER_ESTUDIO.wav usando RhythmAndSoundEngine (YuE 2 Fórmula #039 Vitamina Sol)."""
     if out_wav.is_file() and out_wav.stat().st_size > 200_000:
@@ -258,7 +282,7 @@ def main() -> None:
     from engine.music_video_director import MusicVideoDirector
     from engine.malecon_video_pro import produce_malecon_long_video, produce_malecon_promo_short, generate_malecon_thumbnail
 
-    song = _pick_fresh_song(state, forced_title=args.title)
+    song = _pick_published_song_for_promo(state, forced_title=args.title) if args.mode == "short" else _pick_fresh_song(state, forced_title=args.title)
     title = song["title"]
     theme = song.get("theme", "Música acústica latina playera de Malecón")
     lyrics = song.get("lyrics", "")
@@ -316,7 +340,10 @@ def main() -> None:
         if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
             raise RuntimeError("Fallo publicando Videoclip Oficial de Malecón en YouTube.")
         _notify_telegram(video_file, yt_title, yt_url, mode="cancion")
-        state.setdefault("used_songs", []).append(title)
+        if title not in state.setdefault("used_songs", []):
+            state["used_songs"].append(title)
+        if yt_url:
+            state.setdefault("published_song_urls", {})[title] = yt_url
     else:
         promo_counts = state.setdefault("promo_counts", {})
         variant = int(promo_counts.get(title, 0))
@@ -329,19 +356,19 @@ def main() -> None:
             video_file = res["video_9_16"]
             thumb_file = res["thumbnail"]
             hook_txt = res["hook"]
+        full_url = (state.get("published_song_urls") or {}).get(title, "")
+        full_link_line = f"🎵 Escucha la canción completa aquí 👉 {full_url}\n" if full_url else f"🎵 Escucha la canción completa '{title}' en @MaleconOficial.\n"
         yt_title = f"Malecón — {title} 🌊🎸 #Shorts"
         yt_desc = (
             f"{hook_txt}\n\n"
-            f"🎵 Escucha la canción completa '{title}' en @MaleconOficial.\n"
-            f"#Shorts #Malecon #MaleconOficial #MusicaLatina #PopAcustico #BuenaVibra"
+            f"{full_link_line}"
+            f"#Shorts #Malecon #MaleconOficial #MusicaLatina #PopAcustico #BuenaVibra{ai_hashtags_str}"
         )
         yt_url = _upload_to_youtube(video_file, yt_title, yt_desc, tags + ["Shorts"], thumb_file if thumb_file.is_file() else None, privacy=args.privacy, is_short=True) if args.upload_youtube else ""
         if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
             raise RuntimeError("Fallo publicando Short Promocional de Malecón en YouTube.")
         _notify_telegram(video_file, yt_title, yt_url, mode="short")
         promo_counts[title] = variant + 1
-        if promo_counts[title] >= 2 and title not in state.get("used_songs", []):
-            state.setdefault("used_songs", []).append(title)
 
     state.setdefault("history", []).append({
         "date": datetime.datetime.now().isoformat(timespec="seconds"),
