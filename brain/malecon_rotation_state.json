@@ -1,7 +1,8 @@
 {
   "used_songs": [
     "Café Con Baile",
-    "La Vecina del Tercero"
+    "La Vecina del Tercero",
+    "Me Dejaste en Visto"
   ],
   "promo_counts": {
     "Arroz Con Huevo": 1,
@@ -45,6 +46,12 @@
       "mode": "short",
       "title": "Café Con Baile",
       "youtube": "https://youtube.com/shorts/o5Du2CKraLA"
+    },
+    {
+      "date": "2026-12-23T23:11:02",
+      "mode": "cancion",
+      "title": "Me Dejaste en Visto",
+      "youtube": "https://youtu.be/iCmbOGUauHM"
     }
   ],
   "analytics_insights": {
@@ -113,5 +120,8 @@
     "Malecón - Vitamina Sol",
     "Sabor a Calma",
     "Malecón - Sabor a Calma"
-  ]
+  ],
+  "published_song_urls": {
+    "Me Dejaste en Visto": "https://youtu.be/iCmbOGUauHM"
+  }
 }
