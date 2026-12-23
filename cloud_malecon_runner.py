@@ -340,6 +340,27 @@ def main() -> None:
         if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
             raise RuntimeError("Fallo publicando Videoclip Oficial de Malecón en YouTube.")
         _notify_telegram(video_file, yt_title, yt_url, mode="cancion")
+        try:
+            from music_release_packager import publish_music_release_pack
+            publish_music_release_pack(
+                root_dir=ROOT,
+                source_media=audio_wav,
+                title=title,
+                artist="Malecón",
+                genre="Latin",
+                secondary_genre="Pop",
+                language="Spanish",
+                instrumental=False,
+                bpm=int(song.get("bpm", 112)),
+                musical_key=str(song.get("key", "D Major")),
+                lyrics=lyrics,
+                cover_source=thumb_file if thumb_file.is_file() else None,
+                fallback_logo=ROOT / "assets" / "malecon_branding" / "portada_disco_malecon.jpg",
+                github_repo="HeatoX/malecon-oficial-auto",
+                max_duration_sec=0,
+            )
+        except Exception as _me:
+            logger.warning("Music release pack hook skipped: %s", _me)
         if title not in state.setdefault("used_songs", []):
             state["used_songs"].append(title)
         if yt_url:
