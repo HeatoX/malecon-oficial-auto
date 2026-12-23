@@ -361,6 +361,30 @@ def main() -> None:
             )
         except Exception as _me:
             logger.warning("Music release pack hook skipped: %s", _me)
+        try:
+            from podcast_publisher import publish_podcast_episode
+            publish_podcast_episode(
+                root_dir=ROOT,
+                source_media=audio_wav,
+                title=f"Malecón — {title}",
+                description=yt_desc,
+                duration_sec=0,
+                youtube_url=yt_url,
+                config={
+                    "slug": "malecon-oficial",
+                    "title": "Malecón Oficial — Sesiones Acústicas y Música Playera",
+                    "author": "Malecón",
+                    "description": "Lanzamientos originales de pop acústico latino, brisa caribeña y buena vibra de Malecón Oficial.",
+                    "category": "Music",
+                    "language": "es",
+                    "email": "pablogonzalez1515@gmail.com",
+                    "github_repo": "HeatoX/malecon-oficial-auto",
+                    "pages_base": "https://heatox.github.io/malecon-oficial-auto",
+                    "website": "https://www.youtube.com/@MaleconOficial",
+                },
+            )
+        except Exception as _pe:
+            logger.warning("Podcast hook skipped: %s", _pe)
         if title not in state.setdefault("used_songs", []):
             state["used_songs"].append(title)
         if yt_url:

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>Malecón Oficial — Sesiones Acústicas y Música Playera</title>
+    <link>https://www.youtube.com/@MaleconOficial</link>
+    <description>Lanzamientos originales de pop acústico latino, brisa caribeña y buena vibra de Malecón Oficial.</description>
+    <language>es</language>
+    <copyright>© 2026 Malecón</copyright>
+    <lastBuildDate>Wed, 23 Dec 2026 00:41:27 +0000</lastBuildDate>
+    <atom:link href="https://heatox.github.io/malecon-oficial-auto/podcast.xml" rel="self" type="application/rss+xml"/>
+    <itunes:author>Malecón</itunes:author>
+    <itunes:summary>Lanzamientos originales de pop acústico latino, brisa caribeña y buena vibra de Malecón Oficial.</itunes:summary>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://heatox.github.io/malecon-oficial-auto/cover.jpg"/>
+    <image>
+      <url>https://heatox.github.io/malecon-oficial-auto/cover.jpg</url>
+      <title>Malecón Oficial — Sesiones Acústicas y Música Playera</title>
+      <link>https://www.youtube.com/@MaleconOficial</link>
+    </image>
+    <itunes:owner>
+      <itunes:name>Malecón</itunes:name>
+      <itunes:email>pablogonzalez1515@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:category text="Music"/>
+  </channel>
+</rss>
