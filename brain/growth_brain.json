@@ -1,33 +1,55 @@
 {
-  "updated_at": "2026-12-22T01:05:20",
+  "updated_at": "2026-12-23T01:03:52",
   "channel": "MaleconOficial",
   "subscribers": 11,
   "delta_subs": 0,
-  "total_views": 4352,
-  "delta_views": 1100,
-  "video_count": 23,
+  "total_views": 4500,
+  "delta_views": 148,
+  "video_count": 25,
   "top_videos": [
     {
       "id": "EOMqfsWNZu0",
       "title": "Malecón — Arroz Con Huevo 🌊🎸 #Shorts",
       "published": "2026-12-20",
-      "views": 1076,
+      "views": 1135,
       "likes": 4,
       "comments": 0,
-      "eng_pct": 0.37,
-      "vpd": 538.0,
-      "score": 824.5
+      "eng_pct": 0.35,
+      "vpd": 378.3,
+      "score": 584.9
+    },
+    {
+      "id": "Y7k8YS7k_Ys",
+      "title": "Malecón — El Ávila y el Mar 🌊🎸 #Shorts",
+      "published": "2026-12-22",
+      "views": 74,
+      "likes": 0,
+      "comments": 0,
+      "eng_pct": 0.0,
+      "vpd": 74.0,
+      "score": 111.0
+    },
+    {
+      "id": "APjSXo2wP9I",
+      "title": "Malecón - El Ávila y el Mar (Videoclip Oficial)",
+      "published": "2026-12-05",
+      "views": 13,
+      "likes": 3,
+      "comments": 0,
+      "eng_pct": 23.08,
+      "vpd": 0.7,
+      "score": 105.4
     },
     {
       "id": "2AW6tGJhTns",
       "title": "Malecón — Primer Sueldo 🌊🎸 #Shorts",
       "published": "2026-12-21",
-      "views": 98,
+      "views": 103,
       "likes": 1,
       "comments": 0,
-      "eng_pct": 1.02,
-      "vpd": 98.0,
-      "score": 155.1
+      "eng_pct": 0.97,
+      "vpd": 51.5,
+      "score": 85.1
     },
     {
       "id": "i1ttLYt2S08",
@@ -39,28 +61,6 @@
       "eng_pct": 20.0,
       "vpd": 0.1,
       "score": 84.2
-    },
-    {
-      "id": "7EgHtGkSB2I",
-      "title": "Malecón — La Vecina del Tercero (Video Oficial) 🌊🎸",
-      "published": "2026-12-20",
-      "views": 12,
-      "likes": 2,
-      "comments": 0,
-      "eng_pct": 16.67,
-      "vpd": 6.0,
-      "score": 83.7
-    },
-    {
-      "id": "APjSXo2wP9I",
-      "title": "Malecón - El Ávila y el Mar (Videoclip Oficial)",
-      "published": "2026-12-05",
-      "views": 12,
-      "likes": 2,
-      "comments": 0,
-      "eng_pct": 16.67,
-      "vpd": 0.7,
-      "score": 75.7
     }
   ],
   "weak_videos": [
@@ -72,17 +72,17 @@
       "likes": 0,
       "comments": 0,
       "eng_pct": 0.0,
-      "vpd": 0.6,
-      "score": 0.9
+      "vpd": 0.5,
+      "score": 0.8
     },
     {
       "id": "nFMVTczrSKI",
       "title": "Malecón - Patalea",
       "published": "2026-10-20",
-      "views": 95,
+      "views": 96,
       "likes": 1,
       "comments": 0,
-      "eng_pct": 1.05,
+      "eng_pct": 1.04,
       "vpd": 1.5,
       "score": 10.4
     },
@@ -94,19 +94,8 @@
       "likes": 1,
       "comments": 0,
       "eng_pct": 0.99,
-      "vpd": 5.9,
-      "score": 16.8
-    },
-    {
-      "id": "KhzFOD9Givo",
-      "title": "Malecón - Velas en la Vereda (Videoclip Oficial)",
-      "published": "2026-10-25",
-      "views": 202,
-      "likes": 2,
-      "comments": 0,
-      "eng_pct": 0.99,
-      "vpd": 3.5,
-      "score": 17.2
+      "vpd": 5.6,
+      "score": 16.4
     },
     {
       "id": "VH7h5xY36mc",
@@ -116,8 +105,19 @@
       "likes": 2,
       "comments": 0,
       "eng_pct": 1.17,
-      "vpd": 3.0,
-      "score": 17.2
+      "vpd": 2.9,
+      "score": 17.0
+    },
+    {
+      "id": "KhzFOD9Givo",
+      "title": "Malecón - Velas en la Vereda (Videoclip Oficial)",
+      "published": "2026-10-25",
+      "views": 202,
+      "likes": 2,
+      "comments": 0,
+      "eng_pct": 0.99,
+      "vpd": 3.4,
+      "score": 17.1
     }
   ],
   "top_tags": [
@@ -140,33 +140,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Malecón — [Concepto Cotidiano/Comida Relatable] 🌊🎸 #Shorts",
-      "Cuando [Situación de vida/Dilema latino relatable] 🌴 Malecón - [Canción]",
-      "Malecón — [Título Narrativo/Personaje] (Video Oficial) 🌊🎸"
+      "Malecón — [Tema Cotidiano/Romántico] 🌊🎸 #Shorts",
+      "Malecón - [Título de Canción] (Videoclip Oficial)",
+      "Malecón — [Concepto Tropical] #goodvibes #Shorts"
     ],
     "thumbnail_guidelines": [
-      "Close-up del avatar virtual con microexpresiones caribeñas expresivas y paleta cálida (turquesa y amarillo sol).",
-      "Texto de impacto de máximo 3 palabras en tipografía gruesa y legible en móviles ('¿OTRA VEZ?', '¡COBRÉ!').",
-      "Composición limpia con alto contraste y elementos acústicos/costeros visibles (guitarra, ukelele, playa) sin sobrecargar."
+      "Usar rostros expresivos de estilo animado/virtual con estética cálida, playera y colores vibrantes (atardeceres caribeños)",
+      "Incorporar elementos gráficos pop art con tipografía gruesa y legible en dispositivos móviles",
+      "Mantener la identidad visual de marca con paletas de tonos pastel tropicales y marinos en cada portada"
     ],
     "recommended_hashtags": [
+      "#malecón",
+      "#musicanueva",
       "#Shorts",
-      "#PopLatino",
-      "#MusicaAcustica",
-      "#GoodVibes",
-      "#PopCaribeño"
+      "#goodvibes",
+      "#musicalatina"
     ],
     "topics_to_double_down": [
-      "Micro-historias cotidianas y de supervivencia latina con humor sano y optimismo (sueldo, comida típica, vida de barrio).",
-      "Acoustic feel-good caribeño y canciones de playa con ukelele/guitarra que transmitan relajación y buena vibra.",
-      "Hooks líricos pegajosos y coreables ideales para sincronizaciones y tendencias de Shorts."
+      "Historias cotidianas con sabor caribeño y humor ligero (estilo Arroz Con Huevo)",
+      "Baladas acústicas románticas y nostálgicas inspiradas en paisajes costeros (El Ávila y el Mar)",
+      "Píldoras musicales cortas de alto rendimiento enfocadas en YouTube Shorts con ganchos inmediatos"
     ],
     "angles_to_avoid": [
-      "Rellenar títulos largos con acumulación de hashtags genéricos (#musicanueva #musicalatina #videoclipoficial).",
-      "Lanzar canciones con títulos abstractos o planos que no despierten curiosidad inmediata ni contexto relatable."
+      "Publicar videoclips largos sin teasers previos en formato vertical de Shorts",
+      "Usar títulos genéricos sin la combinación de elementos visuales (emojis y hashtags) que ya validaron los Shorts"
     ],
-    "estimated_monetization_date": "Noviembre 2026 – Febrero 2027",
-    "estimated_monthly_usd": "$150–$500 USD/mes",
-    "daily_action_summary": "Limpiamos títulos de hashtags basura y priorizamos Shorts de cotidianidad y humor latino playero para detonar el algoritmo."
+    "estimated_monetization_date": "Dic 2028 – Feb 2029",
+    "estimated_monthly_usd": "$140 – $360 USD/mes",
+    "daily_action_summary": "Reutilizar los audios de los Shorts más virales para lanzar nuevos ganchos verticales diarios."
   }
 }
