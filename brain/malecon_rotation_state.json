@@ -6,7 +6,8 @@
   "promo_counts": {
     "Arroz Con Huevo": 1,
     "Primer Sueldo": 1,
-    "El Ávila y el Mar": 1
+    "El Ávila y el Mar": 1,
+    "Café Con Baile": 1
   },
   "history": [
     {
@@ -38,6 +39,12 @@
       "mode": "short",
       "title": "El Ávila y el Mar",
       "youtube": "https://youtube.com/shorts/Y7k8YS7k_Ys"
+    },
+    {
+      "date": "2026-12-23T21:37:22",
+      "mode": "short",
+      "title": "Café Con Baile",
+      "youtube": "https://youtube.com/shorts/o5Du2CKraLA"
     }
   ],
   "analytics_insights": {
