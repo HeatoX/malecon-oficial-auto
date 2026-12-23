@@ -6,7 +6,7 @@
     <description>Lanzamientos originales de pop acústico latino, brisa caribeña y buena vibra de Malecón Oficial.</description>
     <language>es</language>
     <copyright>© 2026 Malecón</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 00:41:27 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:47:15 +0000</lastBuildDate>
     <atom:link href="https://heatox.github.io/malecon-oficial-auto/podcast.xml" rel="self" type="application/rss+xml"/>
     <itunes:author>Malecón</itunes:author>
     <itunes:summary>Lanzamientos originales de pop acústico latino, brisa caribeña y buena vibra de Malecón Oficial.</itunes:summary>
@@ -23,5 +23,22 @@
       <itunes:email>pablogonzalez1515@gmail.com</itunes:email>
     </itunes:owner>
     <itunes:category text="Music"/>
+    <item>
+      <title>Bienvenidos a Malecón Oficial — Tráiler Oficial</title>
+      <description>Tráiler oficial de Malecón Oficial. Pop acústico latino, guitarra playera y buena vibra cada semana.
+
+YouTube: https://www.youtube.com/@MaleconOficial</description>
+      <itunes:summary>Tráiler oficial de Malecón Oficial. Pop acústico latino, guitarra playera y buena vibra cada semana.
+
+YouTube: https://www.youtube.com/@MaleconOficial</itunes:summary>
+      <pubDate>Wed, 23 Dec 2026 00:47:15 +0000</pubDate>
+      <guid isPermaLink="false">malecon-oficial-20261223_0047-Bienvenidos_a_Malec_n_Of</guid>
+      <enclosure url="https://github.com/HeatoX/malecon-oficial-auto/releases/download/podcast-audio/ep_20261223_0047_Bienvenidos_a_Malec_n_Oficial_Tr_iler_Oficial.mp3" length="286498" type="audio/mpeg"/>
+      <itunes:duration>00:00:22</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://heatox.github.io/malecon-oficial-auto/cover.jpg"/>
+      <link>https://www.youtube.com/@MaleconOficial</link>
+    </item>
   </channel>
 </rss>
