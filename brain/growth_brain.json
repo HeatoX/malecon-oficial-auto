@@ -1,33 +1,33 @@
 {
-  "updated_at": "2026-12-23T01:03:52",
+  "updated_at": "2026-12-24T01:06:51",
   "channel": "MaleconOficial",
   "subscribers": 11,
   "delta_subs": 0,
-  "total_views": 4500,
-  "delta_views": 148,
-  "video_count": 25,
+  "total_views": 4612,
+  "delta_views": 112,
+  "video_count": 26,
   "top_videos": [
     {
       "id": "EOMqfsWNZu0",
       "title": "Malecón — Arroz Con Huevo 🌊🎸 #Shorts",
       "published": "2026-12-20",
-      "views": 1135,
+      "views": 1137,
       "likes": 4,
       "comments": 0,
       "eng_pct": 0.35,
-      "vpd": 378.3,
-      "score": 584.9
+      "vpd": 284.2,
+      "score": 443.7
     },
     {
-      "id": "Y7k8YS7k_Ys",
-      "title": "Malecón — El Ávila y el Mar 🌊🎸 #Shorts",
-      "published": "2026-12-22",
-      "views": 74,
-      "likes": 0,
+      "id": "o5Du2CKraLA",
+      "title": "Malecón — Café Con Baile 🌊🎸 #Shorts",
+      "published": "2026-12-23",
+      "views": 81,
+      "likes": 1,
       "comments": 0,
-      "eng_pct": 0.0,
-      "vpd": 74.0,
-      "score": 111.0
+      "eng_pct": 1.23,
+      "vpd": 81.0,
+      "score": 130.4
     },
     {
       "id": "APjSXo2wP9I",
@@ -41,17 +41,6 @@
       "score": 105.4
     },
     {
-      "id": "2AW6tGJhTns",
-      "title": "Malecón — Primer Sueldo 🌊🎸 #Shorts",
-      "published": "2026-12-21",
-      "views": 103,
-      "likes": 1,
-      "comments": 0,
-      "eng_pct": 0.97,
-      "vpd": 51.5,
-      "score": 85.1
-    },
-    {
       "id": "i1ttLYt2S08",
       "title": "Malecón - Vitamina Sol  #goodvibes #malecón #music #musicalatina #musicanueva",
       "published": "2026-10-24",
@@ -61,6 +50,17 @@
       "eng_pct": 20.0,
       "vpd": 0.1,
       "score": 84.2
+    },
+    {
+      "id": "ogekX5Mn2pc",
+      "title": "Malecón - Mango con Sal (Videoclip Oficial)",
+      "published": "2026-10-22",
+      "views": 1360,
+      "likes": 9,
+      "comments": 0,
+      "eng_pct": 0.66,
+      "vpd": 21.6,
+      "score": 71.0
     }
   ],
   "weak_videos": [
@@ -74,6 +74,17 @@
       "eng_pct": 0.0,
       "vpd": 0.5,
       "score": 0.8
+    },
+    {
+      "id": "iCmbOGUauHM",
+      "title": "Malecón — Me Dejaste en Visto (Video Oficial) 🌊🎸",
+      "published": "2026-12-23",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "eng_pct": 0.0,
+      "vpd": 2.0,
+      "score": 3.0
     },
     {
       "id": "nFMVTczrSKI",
@@ -94,8 +105,8 @@
       "likes": 1,
       "comments": 0,
       "eng_pct": 0.99,
-      "vpd": 5.6,
-      "score": 16.4
+      "vpd": 5.3,
+      "score": 15.9
     },
     {
       "id": "VH7h5xY36mc",
@@ -107,17 +118,6 @@
       "eng_pct": 1.17,
       "vpd": 2.9,
       "score": 17.0
-    },
-    {
-      "id": "KhzFOD9Givo",
-      "title": "Malecón - Velas en la Vereda (Videoclip Oficial)",
-      "published": "2026-10-25",
-      "views": 202,
-      "likes": 2,
-      "comments": 0,
-      "eng_pct": 0.99,
-      "vpd": 3.4,
-      "score": 17.1
     }
   ],
   "top_tags": [
@@ -126,9 +126,9 @@
     "viralmusic",
     "trendingaudio",
     "estrenomusical",
-    "mangoconsal",
     "buena vibra",
-    "camilo"
+    "camilo",
+    "latin acoustic pop"
   ],
   "analytics_v2": {
     "available": false,
@@ -140,33 +140,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Malecón — [Tema Cotidiano/Romántico] 🌊🎸 #Shorts",
-      "Malecón - [Título de Canción] (Videoclip Oficial)",
-      "Malecón — [Concepto Tropical] #goodvibes #Shorts"
+      "Malecón — [Frase pegadiza de la canción] 🌊🎸 #Shorts",
+      "Malecón - [Título del Tema] (Videoclip Oficial)",
+      "Malecón — [Comida/Elemento Caribeño] 🌊🎸 #Shorts"
     ],
     "thumbnail_guidelines": [
-      "Usar rostros expresivos de estilo animado/virtual con estética cálida, playera y colores vibrantes (atardeceres caribeños)",
-      "Incorporar elementos gráficos pop art con tipografía gruesa y legible en dispositivos móviles",
-      "Mantener la identidad visual de marca con paletas de tonos pastel tropicales y marinos en cada portada"
+      "Usar colores vibrantes estilo atardecer caribeño (tonos cálidos naranja, turquesa y amarillo)",
+      "Incluir rostros expresivos o avatares de la banda con elementos acústicos (ukulele, guitarra)",
+      "Añadir texto corto y tipografía tipo manuscrita en el centro para destacar en feeds móviles"
     ],
     "recommended_hashtags": [
       "#malecón",
       "#musicanueva",
-      "#Shorts",
-      "#goodvibes",
-      "#musicalatina"
+      "#latinacousticpop",
+      "#camilo",
+      "#buenavibra"
     ],
     "topics_to_double_down": [
-      "Historias cotidianas con sabor caribeño y humor ligero (estilo Arroz Con Huevo)",
-      "Baladas acústicas románticas y nostálgicas inspiradas en paisajes costeros (El Ávila y el Mar)",
-      "Píldoras musicales cortas de alto rendimiento enfocadas en YouTube Shorts con ganchos inmediatos"
+      "Pop acústico caribeño con temática gastronómica y costumbrista (estilo 'Arroz Con Huevo' y 'Mango con Sal')",
+      "Fusión de buena vibra y romance tropical ('El Ávila y el Mar')",
+      "Píldoras musicales rápidas en formato YouTube Shorts de menos de 30 segundos"
     ],
     "angles_to_avoid": [
-      "Publicar videoclips largos sin teasers previos en formato vertical de Shorts",
-      "Usar títulos genéricos sin la combinación de elementos visuales (emojis y hashtags) que ya validaron los Shorts"
+      "Lanzar videoclips largos sin soporte previo de Shorts virales para calentar la audiencia",
+      "Usar títulos genéricos sin la identidad visual ni los emojis característicos de la marca"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$140 – $360 USD/mes",
-    "daily_action_summary": "Reutilizar los audios de los Shorts más virales para lanzar nuevos ganchos verticales diarios."
+    "daily_action_summary": "Reutilizar fragmentos virales en Shorts tipo 'Arroz Con Huevo' para disparar el CTR y acelerar la base de suscriptores."
   }
 }
