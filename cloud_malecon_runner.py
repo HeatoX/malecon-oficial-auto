@@ -52,7 +52,28 @@ def _save_state(state: Dict[str, Any]) -> None:
 
 
 def _slugify(title: str) -> str:
-    return re.sub(r"[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+", "_", title.strip()).strip("_")[:48] or "Malecon_Track"
+    import unicodedata as _ud
+    s = _ud.normalize("NFKD", (title or "").strip()).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-zA-Z0-9]+", "_", s).strip("_")[:48] or "Malecon_Track"
+
+
+def _list_cached_song_slugs() -> set:
+    """Devuelve el set de slugs (song_{slug}.mp3) que YA tienen su audio maestro exacto en GitHub Releases."""
+    try:
+        import requests
+        repo = os.getenv("GITHUB_REPOSITORY", "").strip() or "HeatoX/malecon-oficial-auto"
+        r = requests.get(f"https://api.github.com/repos/{repo}/releases/tags/malecon-songs-audio", timeout=20)
+        if r.status_code != 200:
+            return set()
+        slugs = set()
+        for a in (r.json().get("assets") or []):
+            name = str(a.get("name") or "")
+            if name.startswith("song_") and name.endswith(".mp3"):
+                slugs.add(name[5:-4].lower())
+        logger.info("☁️ [Audio Cache Malecón] Audios maestros exactos disponibles en la nube: %d", len(slugs))
+        return slugs
+    except Exception:
+        return set()
 
 
 def _is_song_already_published(title: str, existing: List[str]) -> bool:
@@ -156,6 +177,7 @@ def _pick_published_song_for_promo(state: Dict[str, Any], forced_title: str = ""
                 return {**MALECON_PROFILE, **s}
 
     live_public = _fetch_live_public_long_songs()
+    cached_slugs = _list_cached_song_slugs()
     if live_public:
         # Sincronizar URLs reales de canciones públicas en state
         url_map = state.setdefault("published_song_urls", {})
@@ -166,12 +188,20 @@ def _pick_published_song_for_promo(state: Dict[str, Any], forced_title: str = ""
                     url_map[s["title"]] = yt_url
                     published.append(s)
                     break
+        # Priorizar ESTRICTAMENTE canciones que tengan su audio maestro EXACTO en caché cloud (0% cambio de ritmo!)
+        if cached_slugs:
+            exact_cached = [s for s in published if _slugify(s["title"]).lower() in cached_slugs]
+            if exact_cached:
+                published = exact_cached
+            else:
+                logger.warning("⚠️ Ninguna canción pública coincidió por slug con la caché cloud; usando catálogo con caché.")
+                published = [s for s in MALECON_SONGS if _slugify(s["title"]).lower() in cached_slugs] or published
         if published:
             promo_counts = state.get("promo_counts") or {}
             min_c = min(int(promo_counts.get(s["title"], 0)) for s in published)
             least_promoted = [s for s in published if int(promo_counts.get(s["title"], 0)) == min_c]
             chosen = random.choice(least_promoted)
-            logger.info("🎬 [Promo Short Malecón] Promocionando canción 100%% PÚBLICA verificada en vivo: '%s' -> %s", chosen["title"], url_map.get(chosen["title"], ""))
+            logger.info("🎬 [Promo Short Malecón] Promocionando canción 100%% PÚBLICA con audio EXACTO: '%s' -> %s", chosen["title"], url_map.get(chosen["title"], ""))
             return {**MALECON_PROFILE, **chosen}
 
     # Fallback seguro: solo published_youtube_titles (NUNCA used_songs sin verificar)
@@ -239,9 +269,14 @@ def _produce_audio_master(song: Dict[str, Any], out_wav: Path, slug: str = "", a
     """Genera o restaura 4_AUDIO_MASTER_ESTUDIO.wav (YuE 2 Fórmula #039 Vitamina Sol)."""
     if out_wav.is_file() and out_wav.stat().st_size > 200_000:
         return out_wav
-    if allow_cloud_cache and slug and _restore_cached_song_audio(slug, out_wav):
-        (out_wav.parent / "5_LETRA_COMPLETA.txt").write_text(f"MALECÓN — {song['title'].upper()}\n\n{song.get('lyrics', '')}", encoding="utf-8")
-        return out_wav
+    if allow_cloud_cache:
+        if slug and _restore_cached_song_audio(slug, out_wav):
+            (out_wav.parent / "5_LETRA_COMPLETA.txt").write_text(f"MALECÓN — {song['title'].upper()}\n\n{song.get('lyrics', '')}", encoding="utf-8")
+            return out_wav
+        raise RuntimeError(
+            f"❌ BLOQUEO ANTI-CAMBIO-DE-RITMO: El Short promocional de '{song['title']}' (slug='{slug}') "
+            f"no tiene su audio exacto en malecon-songs-audio. Prohibido regenerar con YuE 2."
+        )
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     from modulo_3_musica_y_ritmo_n8n.rhythm_and_sound_engine import RhythmAndSoundEngine
 
