@@ -7,7 +7,8 @@
     "Arroz Con Huevo": 1,
     "Primer Sueldo": 1,
     "El Ávila y el Mar": 1,
-    "Café Con Baile": 1
+    "Café Con Baile": 1,
+    "Patalea": 1
   },
   "history": [
     {
@@ -51,6 +52,12 @@
       "mode": "cancion",
       "title": "Me Dejaste en Visto",
       "youtube": "https://youtu.be/iCmbOGUauHM"
+    },
+    {
+      "date": "2026-12-24T21:36:57",
+      "mode": "short",
+      "title": "Patalea",
+      "youtube": "https://youtube.com/shorts/Y4h9-3TD70M"
     }
   ],
   "analytics_insights": {
