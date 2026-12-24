@@ -1,6 +1,5 @@
 {
   "used_songs": [
-    "Café Con Baile",
     "La Vecina del Tercero",
     "Me Dejaste en Visto"
   ],
@@ -122,6 +121,17 @@
     "Malecón - Sabor a Calma"
   ],
   "published_song_urls": {
-    "Me Dejaste en Visto": "https://youtu.be/iCmbOGUauHM"
+    "Me Dejaste en Visto": "https://youtu.be/iCmbOGUauHM",
+    "La Vecina del Tercero": "https://youtu.be/7EgHtGkSB2I",
+    "El Ávila y el Mar": "https://youtu.be/APjSXo2wP9I",
+    "Caja por Caja": "https://youtu.be/shNjIlDBH3w",
+    "Velas en la Vereda": "https://youtu.be/aypOeSk5sVM",
+    "Empanada de Queso": "https://youtu.be/eYNvWZp0KRg",
+    "Espantar los Monstruos": "https://youtu.be/bAqXpqC3l30",
+    "Mango con Sal": "https://youtu.be/49RWXcviVd0",
+    "Se Llama Lunes": "https://youtu.be/rlKLjhj7ZX8",
+    "Patalea": "https://youtu.be/nFMVTczrSKI",
+    "Vitamina Sol": "https://youtu.be/WHpCdrEHXMo",
+    "Sabor a Calma": "https://youtu.be/UwOJbCKyRuc"
   }
 }

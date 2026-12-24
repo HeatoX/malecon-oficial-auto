@@ -105,8 +105,49 @@ def _pick_fresh_song(state: Dict[str, Any], forced_title: str = "") -> Dict[str,
     return {**MALECON_PROFILE, **random.choice(MALECON_SONGS)}
 
 
+def _fetch_live_public_long_songs() -> Dict[str, str]:
+    """Consulta en vivo @MaleconOficial vía YouTube Data API v3 y devuelve {titulo: url}
+    SOLO de canciones completas (duración >= 90s) que están 100% PÚBLICAS ahora mismo."""
+    if not TOKEN_FILE.is_file() or TOKEN_FILE.stat().st_size < 20:
+        return {}
+    try:
+        from google.oauth2.credentials import Credentials
+        from google.auth.transport.requests import Request
+        from googleapiclient.discovery import build
+
+        creds = Credentials.from_authorized_user_file(str(TOKEN_FILE))
+        if creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+            TOKEN_FILE.write_text(creds.to_json(), encoding="utf-8")
+        yt = build("youtube", "v3", credentials=creds)
+        ch = yt.channels().list(part="contentDetails", mine=True).execute()
+        pl = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        items = yt.playlistItems().list(part="contentDetails", playlistId=pl, maxResults=50).execute().get("items", [])
+        vids = [it["contentDetails"]["videoId"] for it in items]
+        if not vids:
+            return {}
+        vdata = yt.videos().list(part="snippet,contentDetails,status", id=",".join(vids)).execute().get("items", [])
+        live_map: Dict[str, str] = {}
+        for v in vdata:
+            if (v.get("status") or {}).get("privacyStatus") != "public":
+                continue
+            dur_iso = (v.get("contentDetails") or {}).get("duration", "")
+            m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", dur_iso)
+            secs = (int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)) if m else 0
+            if secs >= 90:
+                t = (v.get("snippet") or {}).get("title", "").strip()
+                if t:
+                    live_map[t] = f"https://youtu.be/{v['id']}"
+        logger.info("📺 [YouTube Live Check] Canciones completas PÚBLICAS en @MaleconOficial: %d", len(live_map))
+        return live_map
+    except Exception as exc:
+        logger.warning("⚠️ No se pudo consultar YouTube en vivo para filtro de Shorts: %s", exc)
+        return {}
+
+
 def _pick_published_song_for_promo(state: Dict[str, Any], forced_title: str = "") -> Dict[str, Any]:
-    """Para Shorts promocionales: elige SOLO canciones QUE YA ESTÁN PUBLICADAS en @MaleconOficial (rotando las menos promocionadas)."""
+    """Para Shorts promocionales: elige ÚNICAMENTE canciones completas que están 100% PÚBLICAS
+    en vivo en @MaleconOficial (nunca canciones borradas, privadas o inéditas)."""
     from brain.malecon_catalog import MALECON_SONGS, MALECON_PROFILE
 
     if forced_title:
@@ -114,24 +155,92 @@ def _pick_published_song_for_promo(state: Dict[str, Any], forced_title: str = ""
             if s["title"].lower().strip() == forced_title.lower().strip():
                 return {**MALECON_PROFILE, **s}
 
-    existing = list(state.get("used_songs", [])) + list(state.get("published_youtube_titles", []))
-    published = [s for s in MALECON_SONGS if _is_song_already_published(s["title"], existing)]
+    live_public = _fetch_live_public_long_songs()
+    if live_public:
+        # Sincronizar URLs reales de canciones públicas en state
+        url_map = state.setdefault("published_song_urls", {})
+        published = []
+        for s in MALECON_SONGS:
+            for yt_title, yt_url in live_public.items():
+                if _is_song_already_published(s["title"], [yt_title]):
+                    url_map[s["title"]] = yt_url
+                    published.append(s)
+                    break
+        if published:
+            promo_counts = state.get("promo_counts") or {}
+            min_c = min(int(promo_counts.get(s["title"], 0)) for s in published)
+            least_promoted = [s for s in published if int(promo_counts.get(s["title"], 0)) == min_c]
+            chosen = random.choice(least_promoted)
+            logger.info("🎬 [Promo Short Malecón] Promocionando canción 100%% PÚBLICA verificada en vivo: '%s' -> %s", chosen["title"], url_map.get(chosen["title"], ""))
+            return {**MALECON_PROFILE, **chosen}
+
+    # Fallback seguro: solo published_youtube_titles (NUNCA used_songs sin verificar)
+    yt_only = list(state.get("published_youtube_titles", []))
+    published = [s for s in MALECON_SONGS if _is_song_already_published(s["title"], yt_only)]
     if published:
         promo_counts = state.get("promo_counts") or {}
-        # Priorizar canciones ya publicadas con menos Shorts promocionales (rotación equilibrada)
         min_c = min(int(promo_counts.get(s["title"], 0)) for s in published)
         least_promoted = [s for s in published if int(promo_counts.get(s["title"], 0)) == min_c]
         chosen = random.choice(least_promoted)
-        logger.info("🎬 [Promo Short Malecón] Promocionando canción YA PUBLICADA en el canal: '%s' (promos previas=%d)", chosen["title"], min_c)
+        logger.info("🎬 [Promo Short Malecón] Promocionando canción publicada (caché YT): '%s'", chosen["title"])
         return {**MALECON_PROFILE, **chosen}
 
     logger.warning("Sin canciones publicadas coincidentes en catálogo; usando fallback fresh.")
     return _pick_fresh_song(state, forced_title=forced_title)
 
 
-def _produce_audio_master(song: Dict[str, Any], out_wav: Path) -> Path:
-    """Genera 4_AUDIO_MASTER_ESTUDIO.wav usando RhythmAndSoundEngine (YuE 2 Fórmula #039 Vitamina Sol)."""
+def _cache_song_audio_cloud(slug: str, wav_path: Path) -> None:
+    """Guarda el MP3 exacto de la canción publicada en GitHub Releases (malecon-songs-audio)
+    para que los futuros Shorts promocionales usen EXACTAMENTE la misma canción."""
+    try:
+        import subprocess
+        import requests
+        tok = os.getenv("GITHUB_TOKEN", "").strip()
+        repo = os.getenv("GITHUB_REPOSITORY", "").strip() or "HeatoX/malecon-oficial-auto"
+        if not tok or not wav_path.is_file():
+            return
+        mp3_tmp = wav_path.parent / f"song_{slug}.mp3"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_path), "-vn", "-acodec", "libmp3lame", "-b:a", "192k", str(mp3_tmp)], check=True, timeout=120)
+        hdrs = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}
+        r = requests.get(f"https://api.github.com/repos/{repo}/releases/tags/malecon-songs-audio", headers=hdrs, timeout=25)
+        rel = r.json() if r.status_code == 200 else requests.post(
+            f"https://api.github.com/repos/{repo}/releases", headers=hdrs,
+            json={"tag_name": "malecon-songs-audio", "name": "Malecón Songs Audio Cache", "draft": False, "prerelease": False}, timeout=25
+        ).json()
+        up_base = rel["upload_url"].split("{")[0]
+        with open(mp3_tmp, "rb") as fh:
+            requests.post(f"{up_base}?name={mp3_tmp.name}", headers={**hdrs, "Content-Type": "audio/mpeg"}, data=fh, timeout=180)
+        logger.info("☁️ Audio exacto de '%s' guardado en caché cloud para futuros Shorts.", slug)
+    except Exception as exc:
+        logger.warning("Caché cloud de audio omitida: %s", exc)
+
+
+def _restore_cached_song_audio(slug: str, out_wav: Path) -> bool:
+    """Descarga el audio EXACTO ya publicado de esa canción desde GitHub Releases si existe."""
+    try:
+        import subprocess
+        import requests
+        repo = os.getenv("GITHUB_REPOSITORY", "").strip() or "HeatoX/malecon-oficial-auto"
+        url = f"https://github.com/{repo}/releases/download/malecon-songs-audio/song_{slug}.mp3"
+        r = requests.get(url, timeout=45)
+        if r.status_code != 200 or len(r.content) < 50_000:
+            return False
+        out_wav.parent.mkdir(parents=True, exist_ok=True)
+        mp3_tmp = out_wav.parent / f"song_{slug}.mp3"
+        mp3_tmp.write_bytes(r.content)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3_tmp), "-acodec", "pcm_s16le", "-ar", "44100", "-ac", "2", str(out_wav)], check=True, timeout=120)
+        logger.info("🎵 Audio EXACTO de la canción publicada restaurado desde caché cloud: %s", mp3_tmp.name)
+        return out_wav.is_file() and out_wav.stat().st_size > 200_000
+    except Exception:
+        return False
+
+
+def _produce_audio_master(song: Dict[str, Any], out_wav: Path, slug: str = "", allow_cloud_cache: bool = False) -> Path:
+    """Genera o restaura 4_AUDIO_MASTER_ESTUDIO.wav (YuE 2 Fórmula #039 Vitamina Sol)."""
     if out_wav.is_file() and out_wav.stat().st_size > 200_000:
+        return out_wav
+    if allow_cloud_cache and slug and _restore_cached_song_audio(slug, out_wav):
+        (out_wav.parent / "5_LETRA_COMPLETA.txt").write_text(f"MALECÓN — {song['title'].upper()}\n\n{song.get('lyrics', '')}", encoding="utf-8")
         return out_wav
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     from modulo_3_musica_y_ritmo_n8n.rhythm_and_sound_engine import RhythmAndSoundEngine
@@ -290,7 +399,7 @@ def main() -> None:
     slug = _slugify(title)
     release_dir = ROOT / "musica para subir a youtube" / f"MALECON_CLOUD_{slug}"
     release_dir.mkdir(parents=True, exist_ok=True)
-    audio_wav = _produce_audio_master(song, release_dir / "4_AUDIO_MASTER_ESTUDIO.wav")
+    audio_wav = _produce_audio_master(song, release_dir / "4_AUDIO_MASTER_ESTUDIO.wav", slug=slug, allow_cloud_cache=(args.mode == "short"))
 
     tags = [
         "Malecón", "MaleconOficial", "Musica Latina", "Pop Acustico", "Musica Playera",
@@ -340,6 +449,7 @@ def main() -> None:
         if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
             raise RuntimeError("Fallo publicando Videoclip Oficial de Malecón en YouTube.")
         _notify_telegram(video_file, yt_title, yt_url, mode="cancion")
+        _cache_song_audio_cloud(slug, audio_wav)
         try:
             from music_release_packager import publish_music_release_pack
             publish_music_release_pack(
