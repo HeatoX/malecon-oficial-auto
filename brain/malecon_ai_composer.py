@@ -176,9 +176,11 @@ class MaleconComposer:
         self._configure_gemini()
 
     def _configure_gemini(self):
-        self._current_key = GEMINI_KEYS[self._key_index % len(GEMINI_KEYS)]
+        self._current_key = GEMINI_KEYS[self._key_index % len(GEMINI_KEYS)] if GEMINI_KEYS else ""
 
     def _call_gemini(self, prompt: str) -> str:
+        if not self._current_key:
+            raise RuntimeError("No hay GEMINI_API_KEY configurada")
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
             "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
@@ -188,7 +190,7 @@ class MaleconComposer:
             }
         }
         last_err = None
-        for model_name in ("gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-flash-latest"):
+        for model_name in ("gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-flash-latest"):
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={self._current_key}"
             resp = requests.post(url, json=payload, timeout=45)
             data = resp.json()
@@ -571,3 +573,8 @@ Con un cafecito y un beso de paz"""
 
 
 composer = MaleconComposer()
+
+
+def generate_malecon_song_with_gemini() -> dict:
+    """Entry point usado por cloud_malecon_runner.py cuando se agota el catálogo base."""
+    return composer.compose_autonomous_viral_hit()
