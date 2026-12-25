@@ -8,7 +8,8 @@
     "Primer Sueldo": 1,
     "El Ávila y el Mar": 1,
     "Café Con Baile": 1,
-    "Patalea": 1
+    "Patalea": 1,
+    "Mango con Sal": 1
   },
   "history": [
     {
@@ -58,6 +59,12 @@
       "mode": "short",
       "title": "Patalea",
       "youtube": "https://youtube.com/shorts/Y4h9-3TD70M"
+    },
+    {
+      "date": "2026-12-25T21:45:01",
+      "mode": "short",
+      "title": "Mango con Sal",
+      "youtube": "https://youtube.com/shorts/rBTyqItZmXU"
     }
   ],
   "analytics_insights": {
