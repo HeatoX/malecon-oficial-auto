@@ -190,7 +190,7 @@ class MaleconComposer:
             }
         }
         last_err = None
-        for model_name in ("gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-flash-latest"):
+        for model_name in ("gemini-flash-lite-latest", "gemini-flash-latest"):
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={self._current_key}"
             resp = requests.post(url, json=payload, timeout=45)
             data = resp.json()
