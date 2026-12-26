@@ -9,7 +9,7 @@
     "El Ávila y el Mar": 1,
     "Café Con Baile": 1,
     "Patalea": 1,
-    "Mango con Sal": 1
+    "Mango con Sal": 2
   },
   "history": [
     {
@@ -65,13 +65,19 @@
       "mode": "short",
       "title": "Mango con Sal",
       "youtube": "https://youtube.com/shorts/rBTyqItZmXU"
+    },
+    {
+      "date": "2026-12-26T21:34:15",
+      "mode": "short",
+      "title": "Mango con Sal",
+      "youtube": "https://youtube.com/shorts/JcOYtlgsvZ4"
     }
   ],
   "analytics_insights": {
-    "updated_at": "2026-12-20T04:35:43",
-    "videos_analyzed": 21,
+    "updated_at": "2026-12-26T21:30:58",
+    "videos_analyzed": 29,
     "vibe_weights": {
-      "playero_mar": 1.72,
+      "playero_mar": 1.73,
       "fiesta_barrio": 0.6
     },
     "top_videos": [
@@ -79,25 +85,33 @@
         "id": "ogekX5Mn2pc",
         "title": "Malecón - Mango con Sal (Videoclip Oficial)",
         "vibe": "playero_mar",
-        "views": 1357,
+        "views": 1361,
         "likes": 9,
-        "score": 1465
+        "score": 1469
+      },
+      {
+        "id": "EOMqfsWNZu0",
+        "title": "Malecón — Arroz Con Huevo 🌊🎸 #Shorts",
+        "vibe": "playero_mar",
+        "views": 1147,
+        "likes": 4,
+        "score": 1195
       },
       {
         "id": "iKRIlLTDOPc",
         "title": "Malecón - Empanada de Queso",
         "vibe": "playero_mar",
-        "views": 347,
-        "likes": 7,
-        "score": 431
+        "views": 348,
+        "likes": 6,
+        "score": 420
       },
       {
         "id": "yaKqu7dEKvw",
         "title": "Malecón - Se Llama Lunes (Videoclip Oficial)",
         "vibe": "playero_mar",
-        "views": 224,
+        "views": 226,
         "likes": 4,
-        "score": 272
+        "score": 274
       },
       {
         "id": "KhzFOD9Givo",
@@ -106,14 +120,6 @@
         "views": 202,
         "likes": 2,
         "score": 226
-      },
-      {
-        "id": "WHpCdrEHXMo",
-        "title": "Malecón - Vitamina Sol",
-        "vibe": "playero_mar",
-        "views": 181,
-        "likes": 3,
-        "score": 217
       }
     ]
   },
