@@ -1,22 +1,33 @@
 {
-  "updated_at": "2026-12-25T01:05:39",
+  "updated_at": "2026-12-26T01:08:03",
   "channel": "MaleconOficial",
   "subscribers": 11,
   "delta_subs": 0,
-  "total_views": 4722,
-  "delta_views": 110,
-  "video_count": 27,
+  "total_views": 4846,
+  "delta_views": 124,
+  "video_count": 29,
   "top_videos": [
     {
       "id": "EOMqfsWNZu0",
       "title": "Malecón — Arroz Con Huevo 🌊🎸 #Shorts",
       "published": "2026-12-20",
-      "views": 1138,
+      "views": 1144,
       "likes": 4,
       "comments": 0,
       "eng_pct": 0.35,
-      "vpd": 227.6,
-      "score": 358.8
+      "vpd": 190.7,
+      "score": 303.4
+    },
+    {
+      "id": "rBTyqItZmXU",
+      "title": "Malecón — Mango con Sal 🌊🎸 #Shorts",
+      "published": "2026-12-25",
+      "views": 152,
+      "likes": 0,
+      "comments": 0,
+      "eng_pct": 0.0,
+      "vpd": 152.0,
+      "score": 228.0
     },
     {
       "id": "APjSXo2wP9I",
@@ -44,23 +55,12 @@
       "id": "o5Du2CKraLA",
       "title": "Malecón — Café Con Baile 🌊🎸 #Shorts",
       "published": "2026-12-23",
-      "views": 83,
+      "views": 118,
       "likes": 2,
       "comments": 0,
-      "eng_pct": 2.41,
-      "vpd": 41.5,
-      "score": 79.9
-    },
-    {
-      "id": "iCmbOGUauHM",
-      "title": "Malecón — Me Dejaste en Visto (Video Oficial) 🌊🎸",
-      "published": "2026-12-23",
-      "views": 13,
-      "likes": 2,
-      "comments": 0,
-      "eng_pct": 15.38,
-      "vpd": 6.5,
-      "score": 79.3
+      "eng_pct": 1.69,
+      "vpd": 39.3,
+      "score": 73.7
     }
   ],
   "weak_videos": [
@@ -68,12 +68,12 @@
       "id": "sYyavnFKTyg",
       "title": "Malecón - Patalea  #goodvibes #musicalatina #musicanueva #videoclipoficial #malecón",
       "published": "2026-10-20",
-      "views": 35,
+      "views": 38,
       "likes": 0,
       "comments": 0,
       "eng_pct": 0.0,
-      "vpd": 0.5,
-      "score": 0.8
+      "vpd": 0.6,
+      "score": 0.9
     },
     {
       "id": "nFMVTczrSKI",
@@ -83,8 +83,8 @@
       "likes": 1,
       "comments": 0,
       "eng_pct": 1.03,
-      "vpd": 1.5,
-      "score": 10.4
+      "vpd": 1.4,
+      "score": 10.2
     },
     {
       "id": "xjDEpw86dKk",
@@ -94,8 +94,8 @@
       "likes": 1,
       "comments": 0,
       "eng_pct": 0.99,
-      "vpd": 5.0,
-      "score": 15.5
+      "vpd": 4.8,
+      "score": 15.2
     },
     {
       "id": "KhzFOD9Givo",
@@ -116,8 +116,8 @@
       "likes": 2,
       "comments": 0,
       "eng_pct": 1.17,
-      "vpd": 2.9,
-      "score": 17.0
+      "vpd": 2.8,
+      "score": 16.9
     }
   ],
   "top_tags": [
@@ -140,33 +140,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Malecón — [Metáfora / Elemento Cotidiano Latino] 🌊🎸 #Shorts",
-      "Malecón — [Título de Canción Emocional] (Video Oficial) 🌊🎸",
-      "[Gancho de Situación / Desamor Cotidiano] ☕🌴 — Malecón #Shorts"
+      "Malecón — [Nombre del Tema / Concepto Tropical] 🌊🎸 #Shorts",
+      "Malecón - [Título Épico] (Videoclip Oficial)",
+      "Malecón - [Frase Acústica] #[Nicho] #[Estilo]"
     ],
     "thumbnail_guidelines": [
-      "Primer plano de los avatares/personajes con estética tropical cálida (tonos arena, turquesa y amarillo solar) y alta saturación.",
-      "Texto ultra corto (1-3 palabras) con tipografía orgánica/artesanal que plantee una pregunta o emoción ('¿Te Pasó?', 'Sabor a Mar').",
-      "Contraste visual marcado entre fondo playero/urbano y el instrumento musical icónico (ukelele/guitarra acústica)."
+      "Usar colores vibrantes del caribe (turquesa, amarillo atardecer) y rostros expresivos estilo Camilo o Pedro Capó.",
+      "Incorporar tipografía bold y legible con el nombre de la canción y elementos visuales de playa o instrumentos acústicos.",
+      "Mantener la consistencia de marca con el isotipo de la ola 🌊 en la esquina inferior para reconocimiento instantáneo."
     ],
     "recommended_hashtags": [
-      "#poplatino",
-      "#buenavibra",
-      "#acousticpop",
+      "#malecón",
       "#musicanueva",
-      "#caribbeancool"
+      "#latinpop",
+      "#goodvibes",
+      "#shorts"
     ],
     "topics_to_double_down": [
-      "Historias cotidianas e imaginería caribeña/latina (café, comida típica, playa) con humor ligero y calidez.",
-      "Desamor acústico playero ('Me Dejaste en Visto') al estilo balada pop alegre/melancólica.",
-      "Sonidos acústicos optimistas 'good vibes' centrados en energía solar, ukelele y percusión sutil."
+      "Conceptos caribeños cotidianos y frescos (arroz con huevo, mango con sal, café con baile)",
+      "Pop acústico playero de alta energía con ganchos ideales para YouTube Shorts",
+      "Baladas nostálgicas tropicales con alta retención visual"
     ],
     "angles_to_avoid": [
-      "Títulos planos sin emojis ni gancho narrativo (ej. solo el nombre de la canción sin contexto).",
-      "Saturación de hashtags dentro del título principal de videos largos en lugar de la descripción."
+      "Lanzar videoclips largos sin soporte previo de Shorts virales para tracción inicial",
+      "Títulos genéricos sin elementos visuales o emojis distintivos de la marca"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$140 – $360 USD/mes",
-    "daily_action_summary": "Priorizamos Shorts con títulos de vibra cotidiana y emojis caribeños para disparar el descubrimiento orgánico del canal."
+    "daily_action_summary": "Duplica la producción de YouTube Shorts con conceptos gastronómicos y tropicales diarios para acelerar la conversión de suscriptores."
   }
 }
