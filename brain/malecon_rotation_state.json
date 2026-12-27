@@ -9,7 +9,7 @@
     "El Ávila y el Mar": 1,
     "Café Con Baile": 1,
     "Patalea": 1,
-    "Mango con Sal": 2
+    "Mango con Sal": 3
   },
   "history": [
     {
@@ -71,6 +71,12 @@
       "mode": "short",
       "title": "Mango con Sal",
       "youtube": "https://youtube.com/shorts/JcOYtlgsvZ4"
+    },
+    {
+      "date": "2026-12-27T21:34:56",
+      "mode": "short",
+      "title": "Mango con Sal",
+      "youtube": "https://youtube.com/shorts/oKWd5ZE2gCw"
     }
   ],
   "analytics_insights": {
