@@ -198,10 +198,19 @@ def _pick_published_song_for_promo(state: Dict[str, Any], forced_title: str = ""
                 published = [s for s in MALECON_SONGS if _slugify(s["title"]).lower() in cached_slugs] or published
         if published:
             promo_counts = state.get("promo_counts") or {}
-            min_c = min(int(promo_counts.get(s["title"], 0)) for s in published)
-            least_promoted = [s for s in published if int(promo_counts.get(s["title"], 0)) == min_c]
+            last_short_title = ""
+            for h in reversed(state.get("history") or []):
+                if str(h.get("mode") or "").lower() == "short" and h.get("title"):
+                    last_short_title = str(h["title"]).strip().lower()
+                    break
+            candidates = [s for s in published if s["title"].strip().lower() != last_short_title] if (len(published) > 1 and last_short_title) else published
+            min_c = min(int(promo_counts.get(s["title"], 0)) for s in candidates)
+            least_promoted = [s for s in candidates if int(promo_counts.get(s["title"], 0)) == min_c]
             chosen = random.choice(least_promoted)
-            logger.info("🎬 [Promo Short Malecón] Promocionando canción 100%% PÚBLICA con audio EXACTO: '%s' -> %s", chosen["title"], url_map.get(chosen["title"], ""))
+            logger.info(
+                "🎬 [Promo Short Malecón] Pool público con audio exacto: %d canciones | Elegida: '%s' (promos=%d) -> %s",
+                len(published), chosen["title"], int(promo_counts.get(chosen["title"], 0)), url_map.get(chosen["title"], ""),
+            )
             return {**MALECON_PROFILE, **chosen}
 
     # Fallback seguro: solo published_youtube_titles (NUNCA used_songs sin verificar)
@@ -209,8 +218,14 @@ def _pick_published_song_for_promo(state: Dict[str, Any], forced_title: str = ""
     published = [s for s in MALECON_SONGS if _is_song_already_published(s["title"], yt_only)]
     if published:
         promo_counts = state.get("promo_counts") or {}
-        min_c = min(int(promo_counts.get(s["title"], 0)) for s in published)
-        least_promoted = [s for s in published if int(promo_counts.get(s["title"], 0)) == min_c]
+        last_short_title = ""
+        for h in reversed(state.get("history") or []):
+            if str(h.get("mode") or "").lower() == "short" and h.get("title"):
+                last_short_title = str(h["title"]).strip().lower()
+                break
+        candidates = [s for s in published if s["title"].strip().lower() != last_short_title] if (len(published) > 1 and last_short_title) else published
+        min_c = min(int(promo_counts.get(s["title"], 0)) for s in candidates)
+        least_promoted = [s for s in candidates if int(promo_counts.get(s["title"], 0)) == min_c]
         chosen = random.choice(least_promoted)
         logger.info("🎬 [Promo Short Malecón] Promocionando canción publicada (caché YT): '%s'", chosen["title"])
         return {**MALECON_PROFILE, **chosen}
