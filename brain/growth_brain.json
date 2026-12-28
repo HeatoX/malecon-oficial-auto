@@ -1,44 +1,33 @@
 {
-  "updated_at": "2026-12-27T01:07:38",
+  "updated_at": "2026-12-28T01:03:41",
   "channel": "MaleconOficial",
   "subscribers": 11,
   "delta_subs": 0,
-  "total_views": 4890,
-  "delta_views": 44,
-  "video_count": 29,
+  "total_views": 5078,
+  "delta_views": 188,
+  "video_count": 31,
   "top_videos": [
+    {
+      "id": "oKWd5ZE2gCw",
+      "title": "Malecón — Mango con Sal 🌊🎸 #Shorts",
+      "published": "2026-12-27",
+      "views": 251,
+      "likes": 0,
+      "comments": 0,
+      "eng_pct": 0.0,
+      "vpd": 251.0,
+      "score": 376.5
+    },
     {
       "id": "EOMqfsWNZu0",
       "title": "Malecón — Arroz Con Huevo 🌊🎸 #Shorts",
       "published": "2026-12-20",
-      "views": 1147,
+      "views": 1149,
       "likes": 4,
       "comments": 0,
       "eng_pct": 0.35,
-      "vpd": 163.9,
-      "score": 263.2
-    },
-    {
-      "id": "JcOYtlgsvZ4",
-      "title": "Malecón — Mango con Sal 🌊🎸 #Shorts",
-      "published": "2026-12-26",
-      "views": 80,
-      "likes": 0,
-      "comments": 0,
-      "eng_pct": 0.0,
-      "vpd": 80.0,
-      "score": 120.0
-    },
-    {
-      "id": "rBTyqItZmXU",
-      "title": "Malecón — Mango con Sal 🌊🎸 #Shorts",
-      "published": "2026-12-25",
-      "views": 153,
-      "likes": 0,
-      "comments": 0,
-      "eng_pct": 0.0,
-      "vpd": 76.5,
-      "score": 114.8
+      "vpd": 143.6,
+      "score": 232.8
     },
     {
       "id": "APjSXo2wP9I",
@@ -61,6 +50,17 @@
       "eng_pct": 20.0,
       "vpd": 0.1,
       "score": 84.2
+    },
+    {
+      "id": "rBTyqItZmXU",
+      "title": "Malecón — Mango con Sal 🌊🎸 #Shorts",
+      "published": "2026-12-25",
+      "views": 167,
+      "likes": 0,
+      "comments": 0,
+      "eng_pct": 0.0,
+      "vpd": 55.7,
+      "score": 83.6
     }
   ],
   "weak_videos": [
@@ -94,8 +94,19 @@
       "likes": 1,
       "comments": 0,
       "eng_pct": 0.99,
-      "vpd": 4.6,
-      "score": 14.9
+      "vpd": 4.4,
+      "score": 14.6
+    },
+    {
+      "id": "VH7h5xY36mc",
+      "title": "Malecón - Caja por Caja (Videoclip Oficial)",
+      "published": "2026-10-26",
+      "views": 171,
+      "likes": 2,
+      "comments": 0,
+      "eng_pct": 1.17,
+      "vpd": 2.7,
+      "score": 16.7
     },
     {
       "id": "KhzFOD9Givo",
@@ -107,17 +118,6 @@
       "eng_pct": 0.99,
       "vpd": 3.2,
       "score": 16.8
-    },
-    {
-      "id": "VH7h5xY36mc",
-      "title": "Malecón - Caja por Caja (Videoclip Oficial)",
-      "published": "2026-10-26",
-      "views": 171,
-      "likes": 2,
-      "comments": 0,
-      "eng_pct": 1.17,
-      "vpd": 2.8,
-      "score": 16.9
     }
   ],
   "top_tags": [
@@ -140,33 +140,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Malecón — [Elemento Cotidiano Caribeño/Comida] 🌊🎸 #Shorts",
-      "Cuando suena a playa: [Frase Gancho de la Canción] ☀️🌴 #Shorts",
-      "[Nombre de Canción] — Pop Acústico Playero (Para cantar en la playa) 🏝️"
+      "Malecón — [Frase costera o alimento tropical] 🌊🎸 #Shorts",
+      "Malecón - [Título poético/melancólico] (Videoclip Oficial)",
+      "Malecón - [Canción] #[vibe] #malecón #music #musicalatina"
     ],
     "thumbnail_guidelines": [
-      "Ilustración estilizada y colorida de los avatares en entornos playeros soleados con iluminación cálida/dorada.",
-      "Primeros planos expresivos con instrumentos acústicos (ukelele/guitarra) y contraste cromático alto (turquesa vs amarillo/naranja).",
-      "Texto nulo o máximo 3 palabras legibles en móvil con jerga caribeña/sensorial ('Sabor Caribe', 'Pura Vibra')."
+      "Usar rostros expresivos de la banda virtual con estilo ilustrado/animado cálido al atardecer caribeño",
+      "Incluir texto grande y legible con tipografía tipo manuscrita o playera (estilo Camilo)",
+      "Contraste alto con tonos vibrantes (naranja mango, azul mar) para destacar en móvil"
     ],
     "recommended_hashtags": [
-      "#popacustico",
-      "#buenavibra",
+      "#malecón",
+      "#musicanueva",
+      "#viralmusic",
       "#camilo",
-      "#latinpop",
-      "#musicacaribeña"
+      "#latinacousticpop"
     ],
     "topics_to_double_down": [
-      "Cotidianeidad playera y nostalgia gastronómica latina (humor relajado y buena vibra estilo 'Arroz con Huevo').",
-      "Sonoridades acústicas caribeñas con ukeleles, guitarras de palo y percusión sutil (estilo Pedro Capó/Camilo).",
-      "Shorts con hooks musicales rítmicos y ganchos visuales tropicales en los primeros 3 segundos."
+      "Píldoras acústicas y divertidas de 15 segundos en YouTube Shorts basadas en comida y playa (ej. Mango con Sal, Arroz con Huevo)",
+      "Baladas pop-acústicas con identidad nostálgica caribeña (ej. El Ávila y el Mar)",
+      "Sonidos orgánicos veraniegos de alta rotación para tendencias de Shorts"
     ],
     "angles_to_avoid": [
-      "Publicar videos con formato tradicional 'Videoclip Oficial' frío y formal sin contexto ni gancho narrativo en el título.",
-      "Títulos abstractos o crípticos sin emojis ni referencia playera que no comunican la atmósfera acústica al usuario."
+      "Publicar videoclips largos sin teasers previos en Shorts que dirijan tráfico orgánico",
+      "Usar títulos genéricos de una sola palabra sin contexto visual o sonoro"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$140 – $360 USD/mes",
-    "daily_action_summary": "Priorizamos títulos con comida y nostalgia caribeña en Shorts acústicos para triplicar la tracción del algoritmo."
+    "daily_action_summary": "Enfocar el 80% de la producción en YouTube Shorts con títulos dinámicos de temática caribeña."
   }
 }
