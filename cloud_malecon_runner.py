@@ -492,7 +492,10 @@ def main() -> None:
             f"🌊🎸 Escucha '{title}', el nuevo lanzamiento oficial de MALECÓN.\n"
             f"{theme}\n\n"
             f"🔔 Suscríbete a @MaleconOficial para nueva música cada semana.\n\n"
+            f"🎧 Audífonos y parlantes Bluetooth para escuchar Malecón (eBay):\n"
+            f"👉 https://www.ebay.com/sch/i.html?_nkw=bluetooth+portable+speaker+headphones&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338932253&customid=malecon&toolid=10001&mkevt=1\n\n"
             f"📝 LETRA:\n{lyrics[:2200]}\n\n"
+            f"Aviso: Al hacer clic en enlaces de eBay en esta descripción y realizar una compra, este canal puede recibir una comisión mediante eBay Partner Network (sin costo adicional para ti).\n\n"
             f"#Malecon #MaleconOficial #PopLatino #MusicaPlayera #AcousticPop #NuevaMusica{ai_hashtags_str}"
         )
         yt_url = _upload_to_youtube(video_file, yt_title, yt_desc, tags, thumb_file if thumb_file.is_file() else None, privacy=args.privacy, is_short=False) if args.upload_youtube else ""
