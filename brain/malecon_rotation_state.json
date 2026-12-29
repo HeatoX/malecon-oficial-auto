@@ -10,7 +10,8 @@
     "Café Con Baile": 1,
     "Patalea": 1,
     "Mango con Sal": 3,
-    "Caja por Caja": 1
+    "Caja por Caja": 1,
+    "Se Llama Lunes": 1
   },
   "history": [
     {
@@ -84,6 +85,12 @@
       "mode": "short",
       "title": "Caja por Caja",
       "youtube": "https://youtube.com/shorts/ERTB3w6HCG4"
+    },
+    {
+      "date": "2026-12-29T21:35:37",
+      "mode": "short",
+      "title": "Se Llama Lunes",
+      "youtube": "https://youtube.com/shorts/jk4XW2i9ulQ"
     }
   ],
   "analytics_insights": {
