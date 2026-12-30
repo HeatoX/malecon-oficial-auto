@@ -11,7 +11,8 @@
     "Patalea": 1,
     "Mango con Sal": 3,
     "Caja por Caja": 1,
-    "Se Llama Lunes": 1
+    "Se Llama Lunes": 1,
+    "La Vecina del Tercero": 1
   },
   "history": [
     {
@@ -91,6 +92,12 @@
       "mode": "short",
       "title": "Se Llama Lunes",
       "youtube": "https://youtube.com/shorts/jk4XW2i9ulQ"
+    },
+    {
+      "date": "2026-12-30T21:38:56",
+      "mode": "short",
+      "title": "La Vecina del Tercero",
+      "youtube": "https://youtube.com/shorts/HAlOjYK5VCQ"
     }
   ],
   "analytics_insights": {
