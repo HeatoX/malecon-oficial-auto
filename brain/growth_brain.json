@@ -1,22 +1,33 @@
 {
-  "updated_at": "2026-12-29T01:03:28",
+  "updated_at": "2026-12-30T01:03:24",
   "channel": "MaleconOficial",
   "subscribers": 11,
   "delta_subs": 0,
-  "total_views": 5469,
-  "delta_views": 391,
+  "total_views": 5797,
+  "delta_views": 328,
   "video_count": 32,
   "top_videos": [
+    {
+      "id": "jk4XW2i9ulQ",
+      "title": "Malecón — Se Llama Lunes 🌊🎸 #Shorts",
+      "published": "2026-12-29",
+      "views": 294,
+      "likes": 5,
+      "comments": 0,
+      "eng_pct": 1.7,
+      "vpd": 294.0,
+      "score": 467.8
+    },
     {
       "id": "ERTB3w6HCG4",
       "title": "Malecón — Caja por Caja 🌊🎸 #Shorts",
       "published": "2026-12-28",
-      "views": 291,
+      "views": 302,
       "likes": 0,
       "comments": 0,
       "eng_pct": 0.0,
-      "vpd": 291.0,
-      "score": 436.5
+      "vpd": 151.0,
+      "score": 226.5
     },
     {
       "id": "EOMqfsWNZu0",
@@ -26,19 +37,19 @@
       "likes": 4,
       "comments": 0,
       "eng_pct": 0.35,
-      "vpd": 127.8,
-      "score": 209.1
+      "vpd": 115.0,
+      "score": 189.9
     },
     {
       "id": "oKWd5ZE2gCw",
       "title": "Malecón — Mango con Sal 🌊🎸 #Shorts",
       "published": "2026-12-27",
-      "views": 264,
+      "views": 278,
       "likes": 0,
       "comments": 0,
       "eng_pct": 0.0,
-      "vpd": 132.0,
-      "score": 198.0
+      "vpd": 92.7,
+      "score": 139.1
     },
     {
       "id": "APjSXo2wP9I",
@@ -50,17 +61,6 @@
       "eng_pct": 21.43,
       "vpd": 0.6,
       "score": 98.6
-    },
-    {
-      "id": "i1ttLYt2S08",
-      "title": "Malecón - Vitamina Sol  #goodvibes #malecón #music #musicalatina #musicanueva",
-      "published": "2026-10-24",
-      "views": 5,
-      "likes": 1,
-      "comments": 0,
-      "eng_pct": 20.0,
-      "vpd": 0.1,
-      "score": 84.2
     }
   ],
   "weak_videos": [
@@ -94,8 +94,8 @@
       "likes": 1,
       "comments": 0,
       "eng_pct": 0.99,
-      "vpd": 4.2,
-      "score": 14.3
+      "vpd": 4.0,
+      "score": 14.0
     },
     {
       "id": "KhzFOD9Givo",
@@ -116,19 +116,19 @@
       "likes": 2,
       "comments": 0,
       "eng_pct": 1.17,
-      "vpd": 2.7,
-      "score": 16.7
+      "vpd": 2.6,
+      "score": 16.6
     }
   ],
   "top_tags": [
     "malecón",
-    "musicanueva",
-    "viralmusic",
-    "trendingaudio",
-    "estrenomusical",
     "buena vibra",
     "camilo",
-    "latin acoustic pop"
+    "latin acoustic pop",
+    "maleconoficial",
+    "musica latina",
+    "musica playera",
+    "musicanueva"
   ],
   "analytics_v2": {
     "available": false,
@@ -140,33 +140,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Malecón — [Título de Canción] 🌊🎸 #Shorts",
-      "Malecón - [Título de Canción] (Videoclip Oficial)",
-      "Malecón - [Título de Canción] #[TemaMusical] #[Estilo]"
+      "Malecón — [Título de la Canción] 🌊🎸 #Shorts",
+      "Malecón - [Título de la Canción] (Videoclip Oficial)",
+      "Malecón - [Título de la Canción] #goodvibes #musicalatina"
     ],
     "thumbnail_guidelines": [
-      "Usar rostros expresivos de la banda virtual con estilo vibrante, colorido y estéticamente caribeño",
-      "Incluir texto grande y llamativo con el nombre del tema y un elemento visual costero (playa, atardecer)",
-      "Mantener colores saturados y cálidos característicos del pop acústico latino para destacar en el feed"
+      "Usar colores vibrantes estilo playa/atardecer caribeño con rostros expresivos de la banda virtual",
+      "Incluir texto grande y legible con el nombre de la canción o concepto central (ej. Arroz Con Huevo)",
+      "Mantener la identidad visual acústica con elementos como ukeleles, mar, sol y estética estilo Camilo"
     ],
     "recommended_hashtags": [
       "#malecón",
-      "#Shorts",
-      "#musicanueva",
-      "#musicalatina",
-      "#goodvibes"
+      "#maleconoficial",
+      "#musicauralatina",
+      "#camilo",
+      "#musica playera"
     ],
     "topics_to_double_down": [
-      "Canciones con temática fresca y costera como 'Arroz Con Huevo' y 'Caja por Caja'",
-      "Formato YouTube Shorts para distribución rápida y tracción masiva en el feed",
-      "Pop acústico latino de buena vibra al estilo Camilo y Pedro Capó"
+      "Conceptos cotidianos y gastronómicos caribeños (Arroz con Huevo, Mango con Sal)",
+      "Pop acústico playero de buena vibra y relaciones románticas relajadas",
+      "Formato YouTube Shorts con ganchos musicales rápidos para tracción de descubrimientos"
     ],
     "angles_to_avoid": [
-      "Subir videos largos sin formato de videoclip o sin un gancho visual potente en los primeros segundos",
-      "Duplicar lanzamientos de audio simple sin optimizar el SEO del título y los hashtags"
+      "Videoclips largos publicados sin soporte previo de Shorts que capten la atención",
+      "Títulos genéricos y descripciones sin emojis o identidad visual caribeña clara"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$140 – $360 USD/mes",
-    "daily_action_summary": "Priorizar la producción masiva de YouTube Shorts acústicos para acelerar la captación de suscriptores."
+    "daily_action_summary": "Priorizar la producción masiva de YouTube Shorts basados en conceptos cotidianos playeros para acelerar la conversión de suscriptores."
   }
 }
