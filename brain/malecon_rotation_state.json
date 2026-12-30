@@ -1,7 +1,8 @@
 {
   "used_songs": [
     "La Vecina del Tercero",
-    "Me Dejaste en Visto"
+    "Me Dejaste en Visto",
+    "La Radio de la Abuela"
   ],
   "promo_counts": {
     "Arroz Con Huevo": 1,
@@ -98,6 +99,12 @@
       "mode": "short",
       "title": "La Vecina del Tercero",
       "youtube": "https://youtube.com/shorts/HAlOjYK5VCQ"
+    },
+    {
+      "date": "2026-12-30T23:08:44",
+      "mode": "cancion",
+      "title": "La Radio de la Abuela",
+      "youtube": "https://youtu.be/eg2Pcsu82UU"
     }
   ],
   "analytics_insights": {
@@ -179,6 +186,7 @@
     "Se Llama Lunes": "https://youtu.be/rlKLjhj7ZX8",
     "Patalea": "https://youtu.be/nFMVTczrSKI",
     "Vitamina Sol": "https://youtu.be/WHpCdrEHXMo",
-    "Sabor a Calma": "https://youtu.be/UwOJbCKyRuc"
+    "Sabor a Calma": "https://youtu.be/UwOJbCKyRuc",
+    "La Radio de la Abuela": "https://youtu.be/eg2Pcsu82UU"
   }
 }
