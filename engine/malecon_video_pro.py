@@ -291,7 +291,7 @@ def _build_storyboard_prompts(title: str, theme: str, lyrics: str, num_scenes: i
         try:
             from google import genai
             from google.genai import types
-            client = genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta"))
+            client = genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta", timeout=45_000))
             prompt = (
                 f"You are a cinematic music video director for the Latin Acoustic Pop band 'Malecón' (sunny Caribbean coastal feel-good aesthetic like Camilo / Pedro Capó).\n"
                 f"Song Title: '{title}'\nTheme: '{theme}'\nLyrics:\n{lyrics[:1400]}\n\n"
