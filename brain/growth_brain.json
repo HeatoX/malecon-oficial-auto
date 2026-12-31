@@ -1,33 +1,33 @@
 {
-  "updated_at": "2026-12-30T01:03:24",
+  "updated_at": "2026-12-31T01:03:32",
   "channel": "MaleconOficial",
   "subscribers": 11,
   "delta_subs": 0,
-  "total_views": 5797,
-  "delta_views": 328,
-  "video_count": 32,
+  "total_views": 6320,
+  "delta_views": 523,
+  "video_count": 35,
   "top_videos": [
+    {
+      "id": "HAlOjYK5VCQ",
+      "title": "Malecón — La Vecina del Tercero 🌊🎸 #Shorts",
+      "published": "2026-12-30",
+      "views": 426,
+      "likes": 1,
+      "comments": 0,
+      "eng_pct": 0.23,
+      "vpd": 426.0,
+      "score": 643.9
+    },
     {
       "id": "jk4XW2i9ulQ",
       "title": "Malecón — Se Llama Lunes 🌊🎸 #Shorts",
       "published": "2026-12-29",
-      "views": 294,
+      "views": 631,
       "likes": 5,
       "comments": 0,
-      "eng_pct": 1.7,
-      "vpd": 294.0,
-      "score": 467.8
-    },
-    {
-      "id": "ERTB3w6HCG4",
-      "title": "Malecón — Caja por Caja 🌊🎸 #Shorts",
-      "published": "2026-12-28",
-      "views": 302,
-      "likes": 0,
-      "comments": 0,
-      "eng_pct": 0.0,
-      "vpd": 151.0,
-      "score": 226.5
+      "eng_pct": 0.79,
+      "vpd": 315.5,
+      "score": 496.4
     },
     {
       "id": "EOMqfsWNZu0",
@@ -37,33 +37,44 @@
       "likes": 4,
       "comments": 0,
       "eng_pct": 0.35,
-      "vpd": 115.0,
-      "score": 189.9
+      "vpd": 104.5,
+      "score": 174.2
+    },
+    {
+      "id": "ERTB3w6HCG4",
+      "title": "Malecón — Caja por Caja 🌊🎸 #Shorts",
+      "published": "2026-12-28",
+      "views": 302,
+      "likes": 0,
+      "comments": 0,
+      "eng_pct": 0.0,
+      "vpd": 100.7,
+      "score": 151.1
     },
     {
       "id": "oKWd5ZE2gCw",
       "title": "Malecón — Mango con Sal 🌊🎸 #Shorts",
       "published": "2026-12-27",
-      "views": 278,
+      "views": 280,
       "likes": 0,
       "comments": 0,
       "eng_pct": 0.0,
-      "vpd": 92.7,
-      "score": 139.1
-    },
-    {
-      "id": "APjSXo2wP9I",
-      "title": "Malecón - El Ávila y el Mar (Videoclip Oficial)",
-      "published": "2026-12-05",
-      "views": 14,
-      "likes": 3,
-      "comments": 0,
-      "eng_pct": 21.43,
-      "vpd": 0.6,
-      "score": 98.6
+      "vpd": 70.0,
+      "score": 105.0
     }
   ],
   "weak_videos": [
+    {
+      "id": "eg2Pcsu82UU",
+      "title": "Malecón — La Radio de la Abuela (Video Oficial) 🌊🎸",
+      "published": "2026-12-30",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "eng_pct": 0.0,
+      "vpd": 0.0,
+      "score": 0.0
+    },
     {
       "id": "sYyavnFKTyg",
       "title": "Malecón - Patalea  #goodvibes #musicalatina #musicanueva #videoclipoficial #malecón",
@@ -83,8 +94,8 @@
       "likes": 1,
       "comments": 0,
       "eng_pct": 1.03,
-      "vpd": 1.4,
-      "score": 10.2
+      "vpd": 1.3,
+      "score": 10.1
     },
     {
       "id": "xjDEpw86dKk",
@@ -94,30 +105,19 @@
       "likes": 1,
       "comments": 0,
       "eng_pct": 0.99,
-      "vpd": 4.0,
-      "score": 14.0
+      "vpd": 3.9,
+      "score": 13.8
     },
     {
-      "id": "KhzFOD9Givo",
-      "title": "Malecón - Velas en la Vereda (Videoclip Oficial)",
-      "published": "2026-10-25",
-      "views": 202,
-      "likes": 2,
+      "id": "Y7k8YS7k_Ys",
+      "title": "Malecón — El Ávila y el Mar 🌊🎸 #Shorts",
+      "published": "2026-12-22",
+      "views": 94,
+      "likes": 0,
       "comments": 0,
-      "eng_pct": 0.99,
-      "vpd": 3.1,
-      "score": 16.6
-    },
-    {
-      "id": "VH7h5xY36mc",
-      "title": "Malecón - Caja por Caja (Videoclip Oficial)",
-      "published": "2026-10-26",
-      "views": 171,
-      "likes": 2,
-      "comments": 0,
-      "eng_pct": 1.17,
-      "vpd": 2.6,
-      "score": 16.6
+      "eng_pct": 0.0,
+      "vpd": 10.4,
+      "score": 15.6
     }
   ],
   "top_tags": [
@@ -128,7 +128,7 @@
     "maleconoficial",
     "musica latina",
     "musica playera",
-    "musicanueva"
+    "pedro capo"
   ],
   "analytics_v2": {
     "available": false,
@@ -140,33 +140,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Malecón — [Título de la Canción] 🌊🎸 #Shorts",
-      "Malecón - [Título de la Canción] (Videoclip Oficial)",
-      "Malecón - [Título de la Canción] #goodvibes #musicalatina"
+      "Malecón — [Nombre de Persona / Situación Cotidiana] 🌊🎸 #Shorts",
+      "Malecón — [Comida Caribeña / Antojo Tropical] 🌊🎸 #Shorts",
+      "Malecón — [Días de la Semana / Estado de Ánimo] 🌊🎸 #Shorts"
     ],
     "thumbnail_guidelines": [
-      "Usar colores vibrantes estilo playa/atardecer caribeño con rostros expresivos de la banda virtual",
-      "Incluir texto grande y legible con el nombre de la canción o concepto central (ej. Arroz Con Huevo)",
-      "Mantener la identidad visual acústica con elementos como ukeleles, mar, sol y estética estilo Camilo"
+      "Usar rostros expresivos de estilo animado/virtual con estética cálida de atardecer caribeño",
+      "Incorporar elementos visuales vibrantes como guitarras acústicas, mar y atardeceres costeros",
+      "Incluir texto corto y legible en fuente tipográfica orgánica y amigable tipo pop-acústico"
     ],
     "recommended_hashtags": [
       "#malecón",
-      "#maleconoficial",
-      "#musicauralatina",
+      "#latinacousticpop",
+      "#musicaoplayera",
       "#camilo",
-      "#musica playera"
+      "#pedrocapo"
     ],
     "topics_to_double_down": [
-      "Conceptos cotidianos y gastronómicos caribeños (Arroz con Huevo, Mango con Sal)",
-      "Pop acústico playero de buena vibra y relaciones románticas relajadas",
-      "Formato YouTube Shorts con ganchos musicales rápidos para tracción de descubrimientos"
+      "Historias costumbristas y personajes urbanos cotidianos con sabor caribeño",
+      "Canciones cortas y pegadizas inspiradas en gastronomía y pequeños placeres tropicales",
+      "Vibra veraniega relajada con instrumentación acústica y estética playera"
     ],
     "angles_to_avoid": [
-      "Videoclips largos publicados sin soporte previo de Shorts que capten la atención",
-      "Títulos genéricos y descripciones sin emojis o identidad visual caribeña clara"
+      "Videoclips largos tradicionales sin gancho visual inmediato en los primeros segundos",
+      "Títulos genéricos o técnicos sin la identidad visual característica del proyecto"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$140 – $360 USD/mes",
-    "daily_action_summary": "Priorizar la producción masiva de YouTube Shorts basados en conceptos cotidianos playeros para acelerar la conversión de suscriptores."
+    "daily_action_summary": "Enfocar el 100% de la producción en YouTube Shorts con temáticas cotidianas y caribeñas para acelerar el crecimiento."
   }
 }
