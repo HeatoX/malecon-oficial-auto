@@ -13,7 +13,8 @@
     "Mango con Sal": 3,
     "Caja por Caja": 1,
     "Se Llama Lunes": 1,
-    "La Vecina del Tercero": 1
+    "La Vecina del Tercero": 1,
+    "Espantar los Monstruos": 1
   },
   "history": [
     {
@@ -105,6 +106,12 @@
       "mode": "cancion",
       "title": "La Radio de la Abuela",
       "youtube": "https://youtu.be/eg2Pcsu82UU"
+    },
+    {
+      "date": "2026-12-31T21:35:16",
+      "mode": "short",
+      "title": "Espantar los Monstruos",
+      "youtube": "https://youtube.com/shorts/pK4i2k346ps"
     }
   ],
   "analytics_insights": {
