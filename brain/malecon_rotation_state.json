@@ -14,7 +14,8 @@
     "Caja por Caja": 1,
     "Se Llama Lunes": 1,
     "La Vecina del Tercero": 1,
-    "Espantar los Monstruos": 1
+    "Espantar los Monstruos": 1,
+    "Me Dejaste en Visto": 1
   },
   "history": [
     {
@@ -112,13 +113,19 @@
       "mode": "short",
       "title": "Espantar los Monstruos",
       "youtube": "https://youtube.com/shorts/pK4i2k346ps"
+    },
+    {
+      "date": "2027-01-01T21:35:34",
+      "mode": "short",
+      "title": "Me Dejaste en Visto",
+      "youtube": "https://youtube.com/shorts/4V7zPCHKr0I"
     }
   ],
   "analytics_insights": {
-    "updated_at": "2026-12-26T21:30:58",
-    "videos_analyzed": 29,
+    "updated_at": "2027-01-01T21:31:03",
+    "videos_analyzed": 35,
     "vibe_weights": {
-      "playero_mar": 1.73,
+      "playero_mar": 1.78,
       "fiesta_barrio": 0.6
     },
     "top_videos": [
@@ -126,41 +133,41 @@
         "id": "ogekX5Mn2pc",
         "title": "Malecón - Mango con Sal (Videoclip Oficial)",
         "vibe": "playero_mar",
-        "views": 1361,
+        "views": 1372,
         "likes": 9,
-        "score": 1469
+        "score": 1480
       },
       {
         "id": "EOMqfsWNZu0",
         "title": "Malecón — Arroz Con Huevo 🌊🎸 #Shorts",
         "vibe": "playero_mar",
-        "views": 1147,
+        "views": 1151,
         "likes": 4,
-        "score": 1195
+        "score": 1199
       },
       {
-        "id": "iKRIlLTDOPc",
-        "title": "Malecón - Empanada de Queso",
+        "id": "jk4XW2i9ulQ",
+        "title": "Malecón — Se Llama Lunes 🌊🎸 #Shorts",
         "vibe": "playero_mar",
-        "views": 348,
-        "likes": 6,
-        "score": 420
+        "views": 1057,
+        "likes": 5,
+        "score": 1117
       },
       {
-        "id": "yaKqu7dEKvw",
-        "title": "Malecón - Se Llama Lunes (Videoclip Oficial)",
+        "id": "HAlOjYK5VCQ",
+        "title": "Malecón — La Vecina del Tercero 🌊🎸 #Shorts",
         "vibe": "playero_mar",
-        "views": 226,
-        "likes": 4,
-        "score": 274
+        "views": 510,
+        "likes": 1,
+        "score": 522
       },
       {
-        "id": "KhzFOD9Givo",
-        "title": "Malecón - Velas en la Vereda (Videoclip Oficial)",
+        "id": "pK4i2k346ps",
+        "title": "Malecón — Espantar los Monstruos 🌊🎸 #Shorts",
         "vibe": "playero_mar",
-        "views": 202,
+        "views": 403,
         "likes": 2,
-        "score": 226
+        "score": 427
       }
     ]
   },
