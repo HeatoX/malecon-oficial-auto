@@ -1,66 +1,66 @@
 {
-  "updated_at": "2027-01-01T01:03:24",
+  "updated_at": "2027-01-02T01:03:19",
   "channel": "MaleconOficial",
   "subscribers": 11,
   "delta_subs": 0,
-  "total_views": 7202,
-  "delta_views": 882,
-  "video_count": 36,
+  "total_views": 7882,
+  "delta_views": 680,
+  "video_count": 37,
   "top_videos": [
+    {
+      "id": "4V7zPCHKr0I",
+      "title": "Malecón — Me Dejaste en Visto 🌊🎸 #Shorts",
+      "published": "2027-01-01",
+      "views": 765,
+      "likes": 5,
+      "comments": 0,
+      "eng_pct": 0.65,
+      "vpd": 765.0,
+      "score": 1170.1
+    },
     {
       "id": "jk4XW2i9ulQ",
       "title": "Malecón — Se Llama Lunes 🌊🎸 #Shorts",
       "published": "2026-12-29",
-      "views": 1040,
+      "views": 1061,
       "likes": 5,
       "comments": 0,
-      "eng_pct": 0.48,
-      "vpd": 346.7,
-      "score": 542.0
+      "eng_pct": 0.47,
+      "vpd": 265.2,
+      "score": 419.7
     },
     {
       "id": "pK4i2k346ps",
       "title": "Malecón — Espantar los Monstruos 🌊🎸 #Shorts",
       "published": "2026-12-31",
-      "views": 339,
+      "views": 404,
       "likes": 2,
       "comments": 0,
-      "eng_pct": 0.59,
-      "vpd": 339.0,
-      "score": 518.9
+      "eng_pct": 0.5,
+      "vpd": 202.0,
+      "score": 313.0
     },
     {
       "id": "HAlOjYK5VCQ",
       "title": "Malecón — La Vecina del Tercero 🌊🎸 #Shorts",
       "published": "2026-12-30",
-      "views": 457,
+      "views": 520,
       "likes": 1,
       "comments": 0,
-      "eng_pct": 0.22,
-      "vpd": 228.5,
-      "score": 347.6
+      "eng_pct": 0.19,
+      "vpd": 173.3,
+      "score": 264.7
     },
     {
       "id": "EOMqfsWNZu0",
       "title": "Malecón — Arroz Con Huevo 🌊🎸 #Shorts",
       "published": "2026-12-20",
-      "views": 1150,
+      "views": 1151,
       "likes": 4,
       "comments": 0,
       "eng_pct": 0.35,
-      "vpd": 95.8,
-      "score": 161.1
-    },
-    {
-      "id": "ERTB3w6HCG4",
-      "title": "Malecón — Caja por Caja 🌊🎸 #Shorts",
-      "published": "2026-12-28",
-      "views": 302,
-      "likes": 0,
-      "comments": 0,
-      "eng_pct": 0.0,
-      "vpd": 75.5,
-      "score": 113.2
+      "vpd": 88.5,
+      "score": 150.2
     }
   ],
   "weak_videos": [
@@ -87,17 +87,6 @@
       "score": 10.1
     },
     {
-      "id": "xjDEpw86dKk",
-      "title": "Malecón - El Ávila y el Mar",
-      "published": "2026-12-05",
-      "views": 101,
-      "likes": 1,
-      "comments": 0,
-      "eng_pct": 0.99,
-      "vpd": 3.7,
-      "score": 13.5
-    },
-    {
       "id": "Y7k8YS7k_Ys",
       "title": "Malecón — El Ávila y el Mar 🌊🎸 #Shorts",
       "published": "2026-12-22",
@@ -105,19 +94,30 @@
       "likes": 0,
       "comments": 0,
       "eng_pct": 0.0,
-      "vpd": 9.4,
-      "score": 14.1
+      "vpd": 8.5,
+      "score": 12.8
     },
     {
       "id": "Y4h9-3TD70M",
       "title": "Malecón — Patalea 🌊🎸 #Shorts",
       "published": "2026-12-24",
-      "views": 77,
+      "views": 79,
       "likes": 0,
       "comments": 0,
       "eng_pct": 0.0,
-      "vpd": 9.6,
-      "score": 14.4
+      "vpd": 8.8,
+      "score": 13.2
+    },
+    {
+      "id": "xjDEpw86dKk",
+      "title": "Malecón - El Ávila y el Mar",
+      "published": "2026-12-05",
+      "views": 101,
+      "likes": 1,
+      "comments": 0,
+      "eng_pct": 0.99,
+      "vpd": 3.6,
+      "score": 13.4
     }
   ],
   "top_tags": [
@@ -140,33 +140,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Malecón — [Nombre de la Canción] 🌊🎸 #Shorts",
-      "[Nombre de la Canción] (Estilo Camilo & Pedro Capó) 🌊 Acústico",
-      "Malecón — [Tema Cotidiano/Divertido] 🌊🎸 #Shorts"
+      "Malecón — [Título Relatable/Cotidianidad] 🌊🎸 #Shorts",
+      "Malecón — [Frase de Desamor o Romance Playero] 🌊🎸 #Shorts",
+      "Malecón — [Comida/Costumbre Caribeña] 🌊🎸 #Shorts"
     ],
     "thumbnail_guidelines": [
-      "Usar colores vibrantes de estilo caribeño y playero con rostros expresivos de la banda virtual",
-      "Incluir texto grande y legible con el nombre de la canción y un emoji llamativo (🌊 o 🎸)",
-      "Mantener una estética cinematográfica cálida tipo videoclip de pop acústico latino"
+      "Usar rostros animados de la banda virtual con expresiones muy marcadas (sonrisa amplia o drama amoroso)",
+      "Incorporar elementos visuales de playa, atardeceres caribeños y tipografía estilo letra escrita a mano",
+      "Mantener colores vibrantes y cálidos (turquesa, coral, amarillo) con alto contraste para destacar en mobile"
     ],
     "recommended_hashtags": [
       "#malecón",
-      "#camilo",
+      "#latinpop",
       "#pedrocapo",
-      "#musicauralatina",
-      "#shorts"
+      "#musicaenespanol",
+      "#goodvibes"
     ],
     "topics_to_double_down": [
-      "Pop acústico caribeño de buena vibra y temática playera",
-      "Historias cotidianas y cercanas (parejas, rutinas, momentos divertidos)",
-      "Formato YouTube Shorts con ganchos musicales rápidos y visuales tropicales"
+      "Pop acústico caribeño con letras románticas y cotidianas (estilo Camilo y Pedro Capó)",
+      "Narrativas visuales en Shorts basadas en situaciones amorosas modernas y cotidianas",
+      "Vibra playera y costumbrista (gastronomía, atardeceres, mar caribe)"
     ],
     "angles_to_avoid": [
-      "Videoclips largos tradicionales sin tracción inicial o teasers en formato horizontal con bajo VPD",
-      "Publicaciones de canciones sin elementos visuales dinámicos ni optimización para Shorts"
+      "Videoclips largos tradicionales sin estrategia previa de Shorts (tienen muy baja tracción inicial)",
+      "Títulos genéricos o puramente formales sin emojis ni llamados visuales a la temática acústica/playera"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$140 – $360 USD/mes",
-    "daily_action_summary": "Publicar 1 Short diario de pop acústico playero optimizando el gancho visual y los hashtags."
+    "daily_action_summary": "Duplicar formato Shorts con ganchos cotidianos y románticos para acelerar conversión de vistas a suscriptores."
   }
 }
